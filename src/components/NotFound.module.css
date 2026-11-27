@@ -1,0 +1,47 @@
+.page {
+  padding-top: calc(var(--header-h) + 56px);
+  padding-bottom: 120px;
+}
+.sheet {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 56px clamp(24px, 6vw, 72px) 48px clamp(56px, 9vw, 110px);
+  color: var(--burgundy);
+  background: linear-gradient(to right, transparent 38px, rgba(237, 167, 177, 0.9) 38px 39.5px, transparent 39.5px),
+    repeating-linear-gradient(to bottom, transparent 0 31px, rgba(102, 12, 35, 0.13) 31px 32px) 0 20px, var(--cream);
+  box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.7);
+  transform: rotate(-0.8deg);
+  overflow: hidden;
+}
+.code {
+  font-family: var(--font-hand);
+  font-size: 96px;
+  line-height: 1;
+  margin: 0 0 8px;
+  color: var(--olive);
+}
+.sheet .lead {
+  margin: 16px 0 0;
+}
+.trail {
+  width: calc(100% + 140px);
+  margin: 12px -140px 0 -40px;
+  color: var(--burgundy);
+  overflow: visible;
+}
+.step {
+  transition: opacity 0.8s;
+}
+.bug {
+  fill: var(--burgundy);
+  cursor: pointer;
+}
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.actions :global(.btn--ghost) {
+  --b-fg: var(--burgundy);
+}

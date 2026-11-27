@@ -1,0 +1,18 @@
+.stage {
+  position: relative;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.stage[data-shake="1"] {
+  cursor: grab;
+  touch-action: none;
+}
+.stage[data-drag="1"] {
+  cursor: grabbing;
+}
+.body {
+  position: relative;
+  will-change: transform;
+  transform-origin: 50% 20%;
+}

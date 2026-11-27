@@ -1,0 +1,500 @@
+/* ───────── Шрифты бренда ─────────
+   Положите файлы в /public/fonts (см. README). Пока их нет — работают запасные гарнитуры. */
+@font-face {
+  font-family: "Wremena";
+  src: url("/fonts/Wremena-Regular.woff2") format("woff2"), url("/fonts/Wremena-Regular.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Wremena";
+  src: url("/fonts/Wremena-Bold.woff2") format("woff2"), url("/fonts/Wremena-Bold.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Wremena";
+  src: url("/fonts/Wremena-Light.woff2") format("woff2"), url("/fonts/Wremena-Light.woff") format("woff");
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Guidy";
+  src: url("/fonts/Guidy-Regular.woff2") format("woff2"), url("/fonts/Guidy-Regular.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  /* палитра брендбука */
+  --cream: #fafad4;
+  --pink: #eda7b1;
+  --olive: #a89000;
+  --burgundy: #660c23;
+  --ink: #1d1d1b;
+
+  --cream-2: #f1efc4;
+  --burgundy-2: #4a0819;
+  --ink-2: #262522;
+  /* ── токены темы (тёмная — по умолчанию, как загадочная коробка) ── */
+  --bg: var(--ink);
+  --fg: var(--cream);
+  --line: rgba(250, 250, 212, 0.14);
+  --header-bg: rgba(29, 29, 27, 0.82);
+  --tile-a: #2d2b27;
+  --tile-b: #1f1e1b;
+  --btn-bg: var(--cream);
+  --btn-fg: var(--burgundy);
+  --pat-c: rgba(250, 250, 212, 0.05);
+  --grain-blend: soft-light;
+  --grain-img: url("/textures/paper.png");
+  color-scheme: dark;
+
+  /* фирменный стиль: WREMENA — заголовки, GUIDY — текст, CAVEAT — рукописные акценты */
+  --font-serif: "Wremena", var(--font-serif-fallback), "Times New Roman", serif;
+  --font-sans: "Guidy", var(--font-sans-fallback), system-ui, sans-serif;
+  --font-hand: var(--font-caveat), "Caveat", cursive;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-paper: cubic-bezier(0.34, 1.36, 0.64, 1); /* лёгкий перелёт — бумага пружинит */
+
+  --gutter: clamp(16px, 3.4vw, 64px);
+  --maxw: 1640px;
+  --radius: 14px;
+  --header-h: 60px;
+  /* «Времена» с дополнительной обводкой со скруглёнными углами (как в брендбуке):
+     кольцо из теней даёт круглые стыки, в отличие от -webkit-text-stroke с острыми */
+  --round-stroke: 0.013em 0 currentColor, -0.013em 0 currentColor, 0 0.013em currentColor, 0 -0.013em currentColor,
+    0.0092em 0.0092em currentColor, -0.0092em 0.0092em currentColor, 0.0092em -0.0092em currentColor, -0.0092em -0.0092em currentColor;
+}
+
+/* ── светлая тема: «обыденная» коробка, кремовая бумага и бордовые чернила ── */
+html[data-theme="light"] {
+  --bg: #f3edc8;
+  --fg: #3d0a17;
+  --line: rgba(102, 12, 35, 0.16);
+  --header-bg: rgba(250, 247, 222, 0.86);
+  --tile-a: #fbf7dc;
+  --tile-b: #ebe3b8;
+  --btn-bg: var(--burgundy);
+  --btn-fg: var(--cream);
+  --pat-c: rgba(102, 12, 35, 0.06);
+  --grain-blend: multiply;
+  --grain-img: url("/textures/paper-light.png");
+  color-scheme: light;
+}
+
+/* смена темы: новый вид «проявляется» кругом от кнопки (View Transitions) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: themeIn 0.75s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+@keyframes themeIn {
+  from {
+    clip-path: circle(0 at var(--vt-x, 90%) var(--vt-y, 4%));
+  }
+  to {
+    clip-path: circle(150vmax at var(--vt-x, 90%) var(--vt-y, 4%));
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: var(--header-h);
+  /* полосы прокрутки нет совсем: страница не «прыгает» по ширине,
+     когда прелоадер (или меню/корзина) снимает блокировку скролла */
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+/* зерно бумаги поверх всего сайта — одна статичная картинка, не анимируется */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  background: url("/textures/grain.png");
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--pink);
+  color: var(--burgundy);
+}
+
+:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ───────── типографика ───────── */
+.serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+/* брендбук: «Времена» с дополнительной скруглённой обводкой */
+.serif-stroke {
+  font-family: var(--font-serif);
+  text-shadow: var(--round-stroke);
+}
+.hand {
+  font-family: var(--font-hand);
+  font-weight: 500;
+}
+.caps {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(40px, 6.4vw, 92px);
+  line-height: 0.98;
+  margin: 0;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-shadow: var(--round-stroke);
+}
+.h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(30px, 4.2vw, 58px);
+  line-height: 1.02;
+  margin: 0;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-shadow: var(--round-stroke);
+}
+.h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 2.2vw, 30px);
+  line-height: 1.1;
+  margin: 0;
+  font-weight: 400;
+}
+.eyebrow {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  opacity: 0.75;
+}
+.lead {
+  font-size: clamp(17px, 1.4vw, 20px);
+  max-width: 56ch;
+  opacity: 0.86;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.section {
+  padding-block: clamp(72px, 11vw, 160px);
+  position: relative;
+}
+
+/* ───────── кнопки ───────── */
+/* кнопка-бирка: кожаный ярлычок с полукруглыми вырезами по бокам и строчкой внутри */
+.btn {
+  --b-bg: var(--btn-bg);
+  --b-fg: var(--btn-fg);
+  --notch: 9px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 34px;
+  border-radius: 7px;
+  background: var(--b-bg);
+  color: var(--b-fg);
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  -webkit-mask: radial-gradient(circle at 0 50%, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle at 0 50%, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent var(--notch), #000 calc(var(--notch) + 0.5px)) right / 51% 100% no-repeat;
+  transition: transform 0.35s var(--ease-paper), background-color 0.25s, color 0.25s;
+}
+/* строчка: пунктир по коже, с вырезами её «перерезает», как на настоящей бирке */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1.2px dashed currentColor;
+  border-radius: 4px;
+  opacity: 0.45;
+  pointer-events: none;
+  transition: opacity 0.3s, inset 0.35s var(--ease-paper);
+}
+.btn:hover::before {
+  opacity: 0.8;
+  inset: 4px;
+}
+.btn:hover {
+  transform: translateY(-2px) rotate(-0.8deg);
+}
+/* маска срезает обычный outline — фокус показываем сплошной строчкой */
+.btn:focus-visible {
+  outline: none;
+}
+.btn:focus-visible::before {
+  opacity: 1;
+  border-style: solid;
+  border-width: 2px;
+}
+.btn:active {
+  transform: translateY(1px) scale(0.98);
+  transition-duration: 0.08s;
+}
+.btn[disabled] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.btn--ghost {
+  --b-bg: transparent;
+  --b-fg: var(--fg);
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+.btn--ghost::before {
+  opacity: 0.3;
+}
+.btn--pink {
+  --b-bg: var(--pink);
+  --b-fg: var(--burgundy);
+}
+.btn--burgundy {
+  --b-bg: var(--burgundy);
+  --b-fg: var(--cream);
+}
+
+/* бирка в стиле «MADE TO BE CARRIED» */
+.tag {
+  display: inline-block;
+  border: 1px solid currentColor;
+  padding: 3px 8px 2px;
+  font-family: var(--font-serif);
+  font-size: 11px;
+  line-height: 1.15;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+/* маска-иконка: любой svg бренда, окрашенный текущим цветом */
+.mask {
+  display: block;
+  background: currentColor;
+  -webkit-mask: var(--m) center / contain no-repeat;
+  mask: var(--m) center / contain no-repeat;
+}
+
+/* ───────── появление при скролле ───────── */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity 0.9s var(--ease-out), transform 1.1s var(--ease-out), filter 0.9s var(--ease-out);
+  transition-delay: var(--d, 0s);
+}
+/* автоматическое появление — ещё мягче: короче путь, лёгкая расфокусировка */
+[data-reveal="auto"] {
+  transform: translate3d(0, 18px, 0);
+  filter: blur(6px);
+}
+[data-reveal="in"] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* переход страниц */
+.page-enter {
+  animation: pageIn 0.55s var(--ease-out) backwards;
+}
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* блокировка скролла во время прелоадера */
+html[data-loading] body {
+  overflow: hidden;
+}
+/* пока идёт прелоадер, служебные плашки не показываем */
+html[data-loading] [data-hide-loading] {
+  display: none !important;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── фоны-паттерны из брендбука ──
+   секция получает class="pat pat--bugs" и т.п.; узор лежит под контентом, но над фоном секции */
+.pat {
+  position: relative;
+  isolation: isolate;
+}
+.pat::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--pat-color, var(--pat-c));
+  -webkit-mask: var(--pat-img) 0 0 / var(--pat-size) repeat;
+  mask: var(--pat-img) 0 0 / var(--pat-size) repeat;
+}
+/* узор на .container растягиваем на всю ширину окна */
+.container.pat::before {
+  left: calc(50% - 50vw);
+  right: calc(50% - 50vw);
+}
+.pat--bugs {
+  --pat-img: url("/brand/tile-bugs.svg");
+  --pat-size: 120px 120px;
+}
+.pat--mark {
+  --pat-img: url("/brand/tile-mark.svg");
+  --pat-size: 420px 240px;
+}
+.pat--script {
+  --pat-img: url("/brand/pattern-script.svg");
+  --pat-size: 1300px auto;
+}
+.pat--croc {
+  --pat-img: url("/brand/pattern-croc.svg");
+  --pat-size: 1400px auto;
+}
+
+/* ── зернистая бумага на фоне секции ── */
+.paper-grain {
+  position: relative;
+  isolation: isolate;
+}
+.paper-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--grain-img) 0 0 / 512px;
+  mix-blend-mode: var(--grain-blend);
+  opacity: 0.55;
+}
+
+/* ── волнистое подчёркивание при наведении ── */
+.wavy {
+  position: relative;
+  display: inline-block;
+}
+.wavy::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 7px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='7' viewBox='0 0 24 7'%3E%3Cpath d='M0 3.5 Q6 0 12 3.5 T24 3.5' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E")
+    0 0 / 24px 7px repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='7' viewBox='0 0 24 7'%3E%3Cpath d='M0 3.5 Q6 0 12 3.5 T24 3.5' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E")
+    0 0 / 24px 7px repeat-x;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.5s var(--ease-out);
+}
+.wavy:hover::after,
+.wavy[data-active="1"]::after {
+  clip-path: inset(0 0 0 0);
+  animation: wave 0.9s linear infinite;
+}
+@keyframes wave {
+  to {
+    -webkit-mask-position: 24px 0;
+    mask-position: 24px 0;
+  }
+}

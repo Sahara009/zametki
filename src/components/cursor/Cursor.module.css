@@ -1,0 +1,107 @@
+/* ── вариант A: курсор-коровка ── */
+.bugCursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: 200;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+  will-change: transform;
+}
+.bugCursor[data-on="1"] {
+  opacity: 1;
+}
+.bugCursor[data-hide="1"] {
+  opacity: 0;
+}
+.bugCursorInner {
+  /* носик (50,4 из 100×124) — в точке клика */
+  position: absolute;
+  width: 30px;
+  left: -15px;
+  top: -1px;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.4));
+}
+.bugCursorInner svg {
+  width: 100%;
+  height: auto;
+}
+:global(html[data-cursor="bug"]) :global(body),
+:global(html[data-cursor="bug"]) :global(body *) {
+  cursor: none !important;
+}
+:global(html[data-cursor="bug"]) :global(input:not([type="range"]):not([type="checkbox"])),
+:global(html[data-cursor="bug"]) :global(textarea) {
+  cursor: text !important;
+}
+@media (pointer: coarse) {
+  .bugCursor {
+    display: none;
+  }
+}
+
+/* ── вариант B: коровка-спутник ── */
+.companion {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 150;
+  width: 0;
+  height: 0;
+  will-change: transform;
+}
+.companion[data-static="1"] {
+  transform: translate3d(calc(100vw - 56px), calc(100dvh - 64px), 0);
+}
+.companionBug {
+  position: absolute;
+  width: 38px;
+  left: -19px;
+  top: -24px;
+  cursor: grab;
+  touch-action: none;
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.4));
+  transition: filter 0.2s;
+}
+.companion[data-lift="1"] .companionBug {
+  cursor: grabbing;
+  filter: drop-shadow(0 16px 10px rgba(0, 0, 0, 0.35));
+}
+.companionBug svg {
+  width: 100%;
+  height: auto;
+}
+.companionBug:focus-visible {
+  outline-offset: 6px;
+}
+.bubble {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  margin: 0;
+  padding: 8px 14px 6px;
+  white-space: nowrap;
+  font-size: 20px;
+  line-height: 1.1;
+  color: var(--burgundy);
+  background: var(--cream);
+  border-radius: 14px 14px 14px 4px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  transform-origin: 0 100%;
+  animation: pop 0.45s var(--ease-paper) both;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6) translateY(6px);
+  }
+}
+.bubble[data-flip="1"] {
+  left: auto;
+  right: 50%;
+  border-radius: 14px 14px 4px 14px;
+  transform-origin: 100% 100%;
+}

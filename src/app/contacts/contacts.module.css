@@ -1,0 +1,58 @@
+.page {
+  padding-top: calc(var(--header-h) + 28px);
+  padding-bottom: 120px;
+}
+.head {
+  max-width: 620px;
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+.head :global(.eyebrow) {
+  margin: 0 0 4px;
+}
+.title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(38px, 4.6vw, 62px);
+  line-height: 1;
+}
+.lead {
+  margin: 14px 0 0;
+  font-size: 16px;
+  line-height: 1.55;
+  opacity: 0.75;
+}
+/* контакты — одной строкой под открыткой */
+.links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 36px;
+  max-width: 1080px;
+  margin: 56px auto 0;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.links li {
+  display: flex;
+  gap: 10px;
+}
+.links li > span:first-child {
+  opacity: 0.55;
+}
+.links a:hover {
+  color: var(--pink);
+}
+@media (max-width: 720px) {
+  .links {
+    flex-direction: column;
+    gap: 0;
+  }
+  .links li {
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+}

@@ -1,0 +1,853 @@
+.page {
+  padding-top: calc(var(--header-h) + 40px);
+  padding-bottom: 100px;
+  background: var(--bg);
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.top :global(.eyebrow) {
+  margin: 0 0 8px;
+}
+.pill {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--burgundy);
+  font-size: 14px;
+}
+.pill b {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 400;
+}
+
+/* ── сцена: коробочка | блокнот | чек ── */
+.scene {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(300px, 1.1fr) minmax(340px, 1.35fr) minmax(270px, 0.85fr);
+  gap: clamp(16px, 2.4vw, 36px);
+  align-items: start;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* коробочка с ячейками */
+.tray {
+  padding: 18px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #7a1330, #4a0819);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.05), inset 0 18px 30px rgba(0, 0, 0, 0.35), 0 30px 50px -20px rgba(0, 0, 0, 0.7);
+}
+.trayTitle {
+  margin: 0 0 12px;
+  text-align: center;
+  font-size: 26px;
+  color: var(--pink);
+}
+.cells {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 4px 8px;
+  border-radius: 10px;
+  background: var(--cream);
+  color: var(--burgundy);
+  box-shadow: inset 0 6px 10px rgba(102, 12, 35, 0.18), inset 0 -1px 0 rgba(255, 255, 255, 0.6);
+  cursor: grab;
+  touch-action: none;
+  transition: transform 0.35s var(--ease-paper);
+}
+.cell:hover {
+  transform: translateY(-2px);
+}
+.cellIcon {
+  height: 54px;
+  display: grid;
+  place-items: center;
+  transition: opacity 0.2s, transform 0.5s var(--ease-paper);
+  transform-origin: 50% 6%;
+}
+.cell:hover .cellIcon {
+  animation: sway 1.3s ease-in-out infinite;
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+.cell[data-away="1"] .cellIcon {
+  opacity: 0.15;
+  animation: none;
+}
+.cell b {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.1;
+  margin-top: 4px;
+}
+.cell small {
+  font-size: 11px;
+  opacity: 0.7;
+}
+.badge {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--burgundy);
+  color: var(--cream);
+  font-size: 11px;
+  display: grid;
+  place-items: center;
+}
+
+/* открытая коробка */
+.box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+/* без коробки и подложки — только блокнот */
+.tray2 {
+  position: relative;
+  width: 100%;
+  padding: 24px 20% 90px;
+}
+.nbWrap {
+  position: relative;
+  transform-origin: 50% 30%;
+  will-change: transform;
+}
+.drape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 3;
+}
+/* кожаный шнур: основной цвет + светлая «скрутка» */
+.cordBase,
+.cordTwist,
+.cordKnot {
+  fill: none;
+  stroke-linecap: round;
+}
+.cordBase {
+  stroke: var(--cord);
+  stroke-width: 6;
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.4));
+}
+.cordTwist {
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 1.6;
+  stroke-dasharray: 3 5;
+}
+.cordKnot {
+  stroke: var(--cord);
+  stroke-width: 13;
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.4)) brightness(0.9);
+}
+.cordSw span {
+  /* образец шнура — свёрнутый моток */
+  outline: 0;
+  background: repeating-radial-gradient(circle, var(--c) 0 4px, color-mix(in srgb, var(--c) 70%, #000) 4px 5.5px);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+.cordNote {
+  grid-column: 1 / -1;
+  margin: 6px 0 0;
+  font-size: 13px;
+  opacity: 0.7;
+}
+.slot {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  overflow: visible;
+  z-index: 4;
+  pointer-events: none;
+}
+.slot circle {
+  fill: #e8cf7a;
+  stroke: #8c6f22;
+  stroke-width: 1.4;
+  /* точки крепления видны только пока несёшь шарм */
+  opacity: 0;
+  transition: transform 0.3s var(--ease-paper), fill 0.2s, opacity 0.25s;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.slot[data-show="1"][data-used="0"] circle {
+  opacity: 1;
+  animation: pulse 1s ease-in-out infinite;
+}
+.slot[data-hot="1"] circle {
+  fill: var(--cream);
+  transform: scale(1.9);
+  animation: none;
+  opacity: 1;
+}
+@keyframes pulse {
+  50% {
+    transform: scale(1.45);
+  }
+}
+.hint {
+  margin: 18px 0 0;
+  color: var(--pink);
+  font-size: 22px;
+  transform: rotate(-2deg);
+}
+
+/* чек: кассовый аппарат + термолента */
+.receipt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 6px;
+}
+.printer {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 300px;
+  height: 54px;
+  border-radius: 14px 14px 8px 8px;
+  background: linear-gradient(#7a1330, #4a0819);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 18px -8px rgba(0, 0, 0, 0.7);
+}
+.printerLed {
+  position: absolute;
+  right: 18px;
+  top: 14px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9bd36a;
+  box-shadow: 0 0 8px #9bd36a;
+  animation: blink 2.4s ease-in-out infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+.printerSlot {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 9px;
+  height: 6px;
+  border-radius: 3px;
+  background: #1b0309;
+  box-shadow: inset 0 2px 2px rgba(0, 0, 0, 0.8);
+}
+.roll {
+  position: relative;
+  width: calc(100% - 40px);
+  max-width: 262px;
+  margin-top: -12px;
+  /* лента чуть изогнута у основания и отбрасывает тень */
+  filter: drop-shadow(0 18px 18px rgba(0, 0, 0, 0.45));
+}
+.paper {
+  position: relative;
+  padding: 26px 16px 34px;
+  color: #3a3633;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.06), transparent 8%, transparent 92%, rgba(0, 0, 0, 0.06)),
+    linear-gradient(#ecebe4 0, #f8f7f1 18px, #fbfaf5 60%, #f3f2ea 100%);
+  font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  /* термопечать: чуть выцветшая, «зернистая» */
+  text-shadow: 0 0 0.4px rgba(40, 36, 34, 0.8);
+  -webkit-mask: linear-gradient(#000, #000) 0 0 / 100% calc(100% - 9px) no-repeat,
+    conic-gradient(from -45deg at 50% 0, #000 90deg, transparent 0) 0 100% / 12px 9px repeat-x;
+  mask: linear-gradient(#000, #000) 0 0 / 100% calc(100% - 9px) no-repeat,
+    conic-gradient(from -45deg at 50% 0, #000 90deg, transparent 0) 0 100% / 12px 9px repeat-x;
+  transform-origin: 50% 0;
+  animation: feed 0.7s steps(10, end) backwards;
+}
+.paper::after {
+  /* мятость термобумаги */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/textures/paper.png") 0 0 / 300px;
+  mix-blend-mode: multiply;
+  opacity: 0.18;
+  pointer-events: none;
+}
+@keyframes feed {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+.paper p {
+  margin: 0;
+}
+.rHead {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+}
+.rLogo {
+  width: 13px;
+  height: 16px;
+  color: #3a3633;
+}
+.rCenter {
+  text-align: center;
+  font-size: 10px;
+  opacity: 0.75;
+}
+.rDash {
+  height: 0;
+  margin: 9px 0 !important;
+  border-top: 1.5px dashed rgba(58, 54, 51, 0.55);
+}
+.rMeta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  opacity: 0.8;
+}
+.rLines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+}
+.rLines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.rLines small {
+  display: block;
+  font-size: 9.5px;
+  opacity: 0.65;
+}
+.rLines b {
+  font-weight: 400;
+  white-space: nowrap;
+}
+.printed {
+  animation: print 0.5s steps(5, end) backwards;
+}
+@keyframes print {
+  from {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0.2;
+  }
+}
+.rTotal {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+}
+.barcode {
+  height: 34px;
+  margin: 4px 12px 8px !important;
+  background: repeating-linear-gradient(90deg, #3a3633 0 2px, transparent 2px 4px, #3a3633 4px 5px, transparent 5px 8px, #3a3633 8px 11px, transparent 11px 12px, #3a3633 12px 13px, transparent 13px 16px);
+  opacity: 0.85;
+}
+.rHand {
+  margin-top: 8px !important;
+  text-align: center;
+  font-size: 18px;
+  color: var(--burgundy);
+  transform: rotate(-3deg);
+}
+.rBtn {
+  margin-top: 26px;
+  width: 100%;
+  max-width: 280px;
+  --b-bg: var(--burgundy);
+  --b-fg: var(--cream);
+}
+
+/* шаги в коробочке */
+.stepper {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-size: 11px;
+  color: var(--cream);
+  background: rgba(250, 250, 212, 0.1);
+  transition: background-color 0.25s, transform 0.4s var(--ease-paper);
+}
+.dot[data-done="1"] {
+  background: var(--olive);
+  color: var(--ink);
+}
+.dot[data-on="1"] {
+  background: var(--cream);
+  color: var(--burgundy);
+  transform: scale(1.15);
+}
+.stepBody {
+  animation: pageIn 0.45s var(--ease-out) backwards;
+  color: var(--cream);
+}
+.stepNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(237, 167, 177, 0.4);
+}
+.stepBtn {
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cream);
+  padding: 8px 10px;
+  border-radius: 999px;
+  transition: background-color 0.2s;
+}
+.stepBtn:hover {
+  background: rgba(250, 250, 212, 0.1);
+}
+.stepBtn:disabled {
+  opacity: 0.3;
+}
+.stepName {
+  font-family: var(--font-hand);
+  font-size: 20px;
+  color: var(--pink);
+}
+.tray .row {
+  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+}
+.tray .opt {
+  box-shadow: inset 0 0 0 1px rgba(250, 250, 212, 0.18);
+}
+.tray .input {
+  color: var(--cream);
+}
+
+/* мир шармов */
+.world {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 10;
+}
+.chain {
+  fill: none;
+  stroke: #c9a64a;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-dasharray: 2.4 1.4;
+}
+.charm {
+  pointer-events: auto;
+  cursor: grab;
+  visibility: hidden;
+  filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.35));
+}
+.charm[data-drag="1"] {
+  cursor: grabbing;
+  filter: drop-shadow(0 14px 8px rgba(0, 0, 0, 0.35));
+}
+
+/* ── настройки ── */
+.options {
+  margin-top: 56px;
+}
+.tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.tab {
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: background-color 0.3s, color 0.3s;
+}
+.tab[data-on="1"] {
+  background: var(--cream);
+  color: var(--burgundy);
+  box-shadow: none;
+}
+.sheet {
+  animation: pageIn 0.45s var(--ease-out) backwards;
+}
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+.opt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px 16px;
+  text-align: left;
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: box-shadow 0.25s, background-color 0.25s;
+}
+.opt[data-on="1"] {
+  background: rgba(237, 167, 177, 0.1);
+  box-shadow: inset 0 0 0 1.5px var(--pink);
+}
+.opt b {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 18px;
+}
+.opt small {
+  font-size: 12.5px;
+  opacity: 0.6;
+}
+.opt em {
+  font-style: normal;
+  font-size: 13px;
+  opacity: 0.8;
+  margin-top: auto;
+}
+.sw {
+  width: 44px;
+  margin-bottom: 8px;
+}
+.fmtIcon {
+  height: 34px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 6px;
+}
+.fmtIcon::before {
+  content: "";
+  height: 32px;
+  aspect-ratio: var(--r);
+  border: 1.5px solid currentColor;
+  border-radius: 2px 4px 4px 2px;
+}
+.paperIcon {
+  width: 26px;
+  height: 32px;
+  border-radius: 2px;
+  background-color: var(--cream);
+  margin-bottom: 6px;
+}
+.paperIcon[data-p="dot"] {
+  background-image: radial-gradient(circle, var(--burgundy) 0.8px, transparent 1px);
+  background-size: 6px 6px;
+}
+.paperIcon[data-p="line"] {
+  background-image: repeating-linear-gradient(transparent 0 5px, rgba(102, 12, 35, 0.6) 5px 6px);
+}
+.paperIcon[data-p="kraft"] {
+  background: linear-gradient(to right, #b48a5a 50%, var(--cream) 50%);
+}
+.color {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.color span {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--c);
+  outline: 1.5px dashed var(--t);
+  outline-offset: -8px;
+  transition: box-shadow 0.35s var(--ease-out), transform 0.5s var(--ease-paper);
+}
+.color:hover span {
+  transform: scale(1.06);
+}
+.color[data-on="1"] span {
+  box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--pink);
+}
+.emboss label {
+  display: block;
+  margin-bottom: 10px;
+  opacity: 0.8;
+}
+.emboss small {
+  display: block;
+  margin-top: 8px;
+  opacity: 0.6;
+}
+.input {
+  width: 100%;
+  max-width: 240px;
+  font-family: var(--font-serif);
+  font-size: 40px;
+  letter-spacing: 0.15em;
+  padding: 8px 12px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid var(--line);
+}
+.input:focus {
+  outline: none;
+  border-color: var(--pink);
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 60;
+  margin: 0;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--burgundy);
+  font-size: 14px;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.4);
+  transform: translateX(-50%);
+  animation: toast 2.2s var(--ease-out) both;
+}
+@keyframes toast {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 16px);
+  }
+  12%,
+  85% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+  }
+}
+
+@media (max-width: 1080px) {
+  .scene {
+    grid-template-columns: 1fr 1.3fr;
+  }
+  .receipt {
+    grid-column: 1 / -1;
+    max-width: 420px;
+    justify-self: center;
+    width: 100%;
+  }
+}
+/* кнопка в панели цены — только на телефоне */
+.pillBtn {
+  display: none !important;
+}
+
+/* ── телефон: блокнот и коробочка шармов помещаются на один экран, цена — внизу ── */
+@media (max-width: 760px) {
+  .page {
+    padding-top: calc(var(--header-h) + 18px);
+    padding-bottom: 96px;
+  }
+  .top {
+    margin-bottom: 22px;
+  }
+  /* маленькая подпись наверху, чтобы не мешала */
+  .top h1 {
+    font-size: 19px;
+    line-height: 1.15;
+    opacity: 0.85;
+  }
+  .pill {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    z-index: 45;
+    justify-content: space-between;
+    padding: 8px 8px 8px 18px;
+    border-radius: 14px;
+    box-shadow: 0 14px 30px -8px rgba(0, 0, 0, 0.6);
+  }
+  .toast {
+    bottom: calc(92px + env(safe-area-inset-bottom));
+  }
+  .pillBtn {
+    display: inline-flex !important;
+    min-height: 42px;
+    padding: 0 22px;
+    font-size: 13px;
+  }
+  .scene {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .box {
+    order: -1;
+  }
+  .tray2 {
+    padding: 0 30% 22px;
+  }
+  .top :global(.eyebrow) {
+    display: none;
+  }
+  .trayTitle {
+    font-size: 19px;
+    margin-bottom: 8px;
+  }
+  .stepper {
+    margin-bottom: 4px;
+  }
+  .hint {
+    margin: 0;
+    font-size: 16px;
+  }
+  .tray {
+    padding: 10px;
+  }
+  .cells {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .cell {
+    padding: 6px 2px 5px;
+  }
+  .cell b {
+    font-size: 12px;
+  }
+  .cell small {
+    font-size: 10px;
+  }
+}
+
+/* ── кармашки ── */
+.pocketIcon {
+  position: relative;
+  width: 34px;
+  height: 26px;
+  margin-bottom: 6px;
+  border-radius: 3px;
+}
+.pocketIcon[data-k="zip"],
+.pocket[data-k="zip"] {
+  background: linear-gradient(to bottom, transparent 0 22%, #c9a64a 22% 30%, transparent 30%), rgba(250, 250, 212, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(250, 250, 212, 0.7);
+}
+.pocketIcon[data-k="zip"]::after,
+.pocket[data-k="zip"]::after {
+  /* зубчики молнии */
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 22%;
+  height: 8%;
+  background: repeating-linear-gradient(90deg, #8a6d22 0 1.5px, transparent 1.5px 3.5px);
+}
+.pocketIcon[data-k="cards"],
+.pocket[data-k="cards"] {
+  background: linear-gradient(to bottom, #f3e9c9 0 34%, #e9dcb4 34% 37%, #f3e9c9 37% 64%, #e9dcb4 64% 67%, #f3e9c9 67%);
+}
+.pocketIcon[data-k="kraft"],
+.pocket[data-k="kraft"] {
+  background: linear-gradient(160deg, #c49a68, #a77a48);
+}
+.pocketIcon[data-k="leather"],
+.pocket[data-k="leather"] {
+  background: radial-gradient(120% 90% at 30% 20%, color-mix(in srgb, var(--burgundy) 80%, #fff), var(--burgundy));
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+.pocketIcon[data-k="leather"]::after,
+.pocket[data-k="leather"]::after {
+  /* клапан конверта */
+  content: "";
+  position: absolute;
+  inset: 0 0 45% 0;
+  background: rgba(0, 0, 0, 0.18);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.pocketIcon[data-k="clear"],
+.pocket[data-k="clear"] {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.12) 60%, rgba(255, 255, 255, 0.35));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+}
+
+/* в превью: вкладыши выглядывают из-за верхнего края блокнота, каждый следующий — чуть правее и выше */
+.pockets {
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 0;
+  pointer-events: none;
+}
+.pocket {
+  position: absolute;
+  top: 0;
+  left: calc(8% + var(--i) * 17%);
+  width: 48%;
+  height: 46px;
+  border-radius: 4px 4px 0 0;
+  transform: translateY(calc(-22px - var(--i) * 9px)) rotate(calc(-2deg + var(--i) * 2.5deg));
+  animation: pocketIn 0.6s var(--ease-paper) backwards;
+  box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.25);
+}
+@keyframes pocketIn {
+  from {
+    transform: translateY(30px) rotate(0deg);
+    opacity: 0;
+  }
+}
+.nbTop {
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 760px) {
+  .pocket {
+    height: 34px;
+  }
+}

@@ -1,0 +1,294 @@
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  margin-bottom: clamp(36px, 5vw, 64px);
+}
+.head .eyebrow {
+  margin: 0 0 10px;
+}
+.head .lead {
+  margin: 0;
+  max-width: 44ch;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(16px, 2.4vw, 32px);
+}
+
+/* материалы */
+.materials {
+  position: relative;
+  background: var(--cream);
+  color: var(--burgundy);
+}
+.materials :global(.eyebrow) {
+  opacity: 0.7;
+}
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(14px, 2vw, 28px);
+}
+.swatch {
+  display: block;
+}
+.swatchNb {
+  width: 78%;
+  margin: 0 auto 22px;
+  transition: transform 0.7s var(--ease-paper);
+}
+.swatch:hover .swatchNb {
+  transform: translateY(-8px) rotate(-3deg);
+}
+.swatch p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  opacity: 0.75;
+}
+
+/* упаковка */
+.pack {
+  overflow: hidden;
+}
+.packGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+}
+.packGrid .lead {
+  margin: 20px 0 0;
+}
+.boxes {
+  position: relative;
+}
+.boxRadio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.boxStage {
+  position: relative;
+  display: grid;
+}
+.boxStage img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 0.7s var(--ease-out), transform 0.9s var(--ease-paper);
+}
+.boxMain {
+  border-radius: var(--radius);
+  box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.7);
+}
+/* неактивные коробки спрятаны чуть повёрнутыми — выбранная «ложится» на место */
+.boxImg {
+  opacity: 0;
+  transform: translateY(24px) rotate(3deg) scale(0.94);
+}
+.boxImg:not(.boxMain) {
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.5));
+}
+.boxRadio:nth-of-type(1):checked ~ .boxStage .boxImg:nth-child(1),
+.boxRadio:nth-of-type(2):checked ~ .boxStage .boxImg:nth-child(2),
+.boxRadio:nth-of-type(3):checked ~ .boxStage .boxImg:nth-child(3) {
+  opacity: 1;
+  transform: none;
+}
+.boxTabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 22px;
+}
+.boxTabs label {
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-family: var(--font-hand);
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  transition: background-color 0.3s, color 0.3s;
+}
+.boxRadio:nth-of-type(1):checked ~ .boxTabs label:nth-child(1),
+.boxRadio:nth-of-type(2):checked ~ .boxTabs label:nth-child(2),
+.boxRadio:nth-of-type(3):checked ~ .boxTabs label:nth-child(3) {
+  background: var(--pink);
+  color: var(--burgundy);
+  box-shadow: none;
+}
+.boxRadio:focus-visible ~ .boxTabs label {
+  outline: 2px dashed var(--pink);
+  outline-offset: 3px;
+}
+
+/* о нас — тизер */
+/* фон по теме: на тёмном рисунок нежно-розовый, на светлом — бордовый */
+.about {
+  position: relative;
+  background: var(--bg);
+  color: var(--fg);
+  --ill: var(--pink);
+}
+:global(html[data-theme="light"]) .about {
+  --ill: var(--burgundy);
+}
+.aboutGrid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.4fr;
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+}
+.aboutGrid .lead {
+  margin: 18px 0 0;
+}
+.princess {
+  width: 100%;
+  aspect-ratio: 386 / 616;
+  color: var(--ill);
+}
+.sign {
+  font-size: 34px;
+  color: var(--ill);
+  margin: 22px 0 30px;
+  transform: rotate(-2deg);
+  transform-origin: left;
+}
+
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .swatches {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 40px;
+  }
+}
+@media (max-width: 760px) {
+  .head {
+    flex-direction: column;
+    align-items: start;
+  }
+  .packGrid,
+  .aboutGrid {
+    grid-template-columns: 1fr;
+  }
+  /* на телефоне девушка — большой фон за текстом */
+  .aboutGrid {
+    position: relative;
+    min-height: 118vw;
+    align-content: center;
+  }
+  .princess {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(92vw, 420px);
+    translate: -50% -50%;
+    opacity: 0.2;
+    z-index: 0;
+  }
+  .aboutGrid > div {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 28px 8px;
+    /* мягкое розовое «окно» под текстом, чтобы он читался поверх рисунка */
+    background: radial-gradient(60% 55% at 50% 50%, color-mix(in srgb, var(--bg) 80%, transparent), transparent 100%);
+  }
+  .aboutGrid .lead {
+    font-size: 16px;
+  }
+  .sign {
+    transform-origin: center;
+  }
+  .swatches {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ── «в наличии» на перфорированном листе ── */
+.featured {
+  position: relative;
+  background: var(--burgundy);
+  padding-block: clamp(64px, 8vw, 120px);
+}
+.sheet {
+  --hole: 13px;
+  --pitch: 46px;
+  position: relative;
+  background: var(--cream);
+  color: var(--burgundy);
+  padding: calc(var(--hole) * 2 + 48px) clamp(20px, 4vw, 64px) clamp(40px, 5vw, 64px);
+  /* ряд дырочек по верхнему краю, как у листа с пружины; край ими слегка надорван */
+  -webkit-mask: radial-gradient(circle at 50% calc(var(--hole) + 4px), transparent var(--hole), #000 calc(var(--hole) + 0.5px)) 0 0 / var(--pitch)
+      calc(var(--hole) * 2 + 10px) repeat-x,
+    linear-gradient(#000, #000) 0 calc(var(--hole) * 2 + 10px) / 100% 100% no-repeat;
+  mask: radial-gradient(circle at 50% calc(var(--hole) + 4px), transparent var(--hole), #000 calc(var(--hole) + 0.5px)) 0 0 / var(--pitch)
+      calc(var(--hole) * 2 + 10px) repeat-x,
+    linear-gradient(#000, #000) 0 calc(var(--hole) * 2 + 10px) / 100% 100% no-repeat;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.5);
+}
+.sheet::before {
+  /* лёгкая тень от «пружины» под дырочками */
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 70px;
+  background: linear-gradient(rgba(102, 12, 35, 0.08), transparent);
+  pointer-events: none;
+}
+.sheetHead {
+  text-align: center;
+  margin-bottom: clamp(32px, 4vw, 52px);
+}
+.sheetHead .eyebrow {
+  margin: 0 0 6px;
+}
+.sheetFoot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 44px;
+}
+.goneLink {
+  font-size: 22px;
+  opacity: 0.8;
+  transition: opacity 0.3s;
+}
+.goneLink:hover {
+  opacity: 1;
+}
+.sheet :global(.hand) {
+  color: var(--burgundy);
+}
+
+/* появление девушки: рисунок «проявляется» снизу вверх мягкой кромкой и чуть оседает.
+   Вторая маска-градиент растёт по высоте (clip-path не берём — с ним IntersectionObserver
+   считает элемент невидимым) */
+.princess[data-reveal] {
+  opacity: 0;
+  transform: scale(1.06);
+  -webkit-mask: var(--m) center / contain no-repeat, linear-gradient(to top, #000 75%, transparent) center bottom / 100% 0% no-repeat;
+  -webkit-mask-composite: source-in;
+  mask: var(--m) center / contain no-repeat, linear-gradient(to top, #000 75%, transparent) center bottom / 100% 0% no-repeat;
+  mask-composite: intersect;
+  transition: -webkit-mask-size 2.2s var(--ease-out), mask-size 2.2s var(--ease-out), transform 2.4s var(--ease-out), opacity 1.2s var(--ease-out);
+}
+.princess[data-reveal="in"] {
+  opacity: 1;
+  transform: none;
+  -webkit-mask-size: contain, 100% 140%;
+  mask-size: contain, 100% 140%;
+}
+@media (max-width: 760px) {
+  .princess[data-reveal="in"] {
+    opacity: 0.22;
+  }
+}

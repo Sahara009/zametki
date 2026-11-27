@@ -1,0 +1,95 @@
+/* цвета брендбука: нежно-розовый фон, всё нарисованное — бордовое */
+.section {
+  background: var(--pink);
+  color: var(--burgundy);
+  overflow: hidden;
+  --pat-color: rgba(102, 12, 35, 0.09);
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+}
+.head .eyebrow {
+  margin: 0 0 10px;
+}
+.head .lead {
+  margin: 14px 0 0;
+}
+.arrows {
+  display: flex;
+  gap: 8px;
+}
+.arrows button {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  font-size: 20px;
+  box-shadow: inset 0 0 0 1.5px rgba(102, 12, 35, 0.5);
+  transition: background-color 0.25s, transform 0.4s var(--ease-paper);
+}
+.arrows button:hover {
+  background: rgba(102, 12, 35, 0.08);
+  transform: scale(1.06);
+}
+.stage {
+  position: relative;
+  height: 360px;
+  margin: 24px 0 18px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.stage[data-drag="1"] {
+  cursor: grabbing;
+}
+.svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.ribbon {
+  fill: none;
+  stroke: var(--burgundy);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 18 6;
+  filter: drop-shadow(0 4px 3px rgba(60, 6, 20, 0.3));
+}
+.chain {
+  fill: none;
+  stroke: #c9a64a;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 3 2;
+}
+.charm {
+  filter: drop-shadow(0 6px 5px rgba(60, 6, 20, 0.3));
+}
+.tag {
+  fill: var(--cream);
+}
+.tagName {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  fill: var(--burgundy);
+}
+.tagPrice {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  fill: var(--burgundy);
+  opacity: 0.75;
+}
+@media (max-width: 700px) {
+  .head {
+    flex-direction: column;
+    align-items: start;
+  }
+  .stage {
+    height: 320px;
+  }
+}

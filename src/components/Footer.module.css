@@ -1,0 +1,102 @@
+.footer {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  /* как в самой первой версии: тёмная кожа, крупные «крокодиловые» пятна только по краям */
+  background: #1d1d1b;
+  color: var(--cream);
+  --line: rgba(250, 250, 212, 0.14);
+  border-top: 1px solid var(--line);
+  padding-block: 88px 32px;
+}
+.footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: rgba(237, 167, 177, 0.15);
+  -webkit-mask: url("/brand/croc-bold.png") -380px -140px / 2600px auto repeat,
+    linear-gradient(90deg, #000 0 22%, transparent 30% 76%, #000 84%);
+  -webkit-mask-composite: source-in;
+  mask: url("/brand/croc-bold.png") -380px -140px / 2600px auto repeat,
+    linear-gradient(90deg, #000 0 22%, transparent 30% 76%, #000 84%);
+  mask-composite: intersect;
+}
+.inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.2fr 2fr;
+  gap: 48px;
+}
+.brand p {
+  font-size: 28px;
+  color: var(--pink);
+  margin: 18px 0 0;
+}
+.logo {
+  width: min(320px, 80%);
+  aspect-ratio: 577 / 274;
+  color: var(--pink);
+}
+.cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.cols div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cols a {
+  opacity: 0.82;
+  transition: opacity 0.2s, transform 0.3s var(--ease-out);
+  width: fit-content;
+}
+.cols a:hover {
+  opacity: 1;
+}
+.credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-hand);
+  font-size: 19px;
+  letter-spacing: 0;
+}
+.credit b {
+  font-weight: 500;
+  color: var(--pink);
+}
+.credit a {
+  color: var(--pink);
+}
+.paw {
+  display: inline-block;
+  font-size: 14px;
+  transition: transform 0.5s var(--ease-paper);
+}
+.credit:hover .paw {
+  transform: rotate(-18deg) translateY(-3px);
+}
+.bottom {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  opacity: 0.8;
+}
+@media (max-width: 760px) {
+  .inner {
+    grid-template-columns: 1fr;
+  }
+  .cols {
+    grid-template-columns: 1fr 1fr;
+  }
+}

@@ -1,0 +1,27 @@
+.rig {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 3;
+}
+.rig [data-charm] {
+  visibility: hidden;
+}
+.chain {
+  fill: none;
+  stroke: #c9a64a;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 2.2 1.4;
+}
+.charm {
+  pointer-events: auto;
+  cursor: grab;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.35));
+}
+.charm:active {
+  cursor: grabbing;
+}

@@ -1,0 +1,30 @@
+import type { NextConfig } from "next";
+
+// Сборка для GitHub Pages (статичный сайт в подпапке /<имя репозитория>).
+// Включается переменной PAGES_BASE в .github/workflows/pages.yml; обычная сборка не меняется.
+const pagesBase = process.env.PAGES_BASE;
+
+const nextConfig: NextConfig = pagesBase
+  ? {
+      reactStrictMode: true,
+      output: "export",
+      basePath: pagesBase,
+      trailingSlash: true,
+      images: { unoptimized: true },
+    }
+  : {
+      reactStrictMode: true,
+      images: {
+        formats: ["image/avif", "image/webp"],
+      },
+      async headers() {
+        return [
+          {
+            source: "/(brand|images|textures|fonts)/:path*",
+            headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+          },
+        ];
+      },
+    };
+
+export default nextConfig;

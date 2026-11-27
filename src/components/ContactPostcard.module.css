@@ -1,0 +1,206 @@
+/*
+ * Координаты взяты с самой открытки postcard-girl.svg (viewBox 629 × 370):
+ * строчки справа — x 56.3…93.5 %, y 52.5 / 57.8 / 63.2 / 68.8 / 74.1 %,
+ * марка — x 81.5…95.2 %, y 6.9…25.5 %.
+ */
+.wrap {
+  --ink: var(--burgundy);
+  --paper: #fbf8dd;
+  width: min(1080px, 100%);
+  margin-inline: auto;
+}
+.card {
+  position: relative;
+  container-type: inline-size;
+  color: var(--ink);
+  transform: rotate(-1.2deg);
+  transition: transform 0.8s var(--ease-paper);
+}
+/* лицевая сторона открытки — по пропорциям рисунка */
+.face {
+  position: relative;
+  aspect-ratio: 629 / 370;
+  background: var(--paper);
+  box-shadow: 0 34px 70px -24px rgba(0, 0, 0, 0.65);
+}
+.wrap:focus-within .card {
+  transform: rotate(0deg);
+}
+.art {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+/* марка: поверх нарисованного бордового прямоугольника — светлая коровка */
+.stampBug {
+  position: absolute;
+  left: 81.5%;
+  top: 6.9%;
+  width: 13.7%;
+  height: 18.6%;
+  display: grid;
+  place-items: center;
+  color: var(--paper);
+  pointer-events: none;
+}
+.stampBug .mask,
+.stampBug :global(.mask) {
+  width: 32%;
+  aspect-ratio: 30 / 37;
+}
+
+/* штемпель «получено» */
+.postmark {
+  position: absolute;
+  left: 74%;
+  top: 2%;
+  width: 17%;
+  aspect-ratio: 1;
+  color: #2b1a5a;
+  opacity: 0;
+  transform: scale(1.8) rotate(-30deg);
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+.postmark svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+}
+.postmark text {
+  fill: currentColor;
+  stroke: none;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+.postmark .pmDate {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+.wrap[data-st="ok"] .postmark {
+  animation: postmark 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) forwards;
+}
+@keyframes postmark {
+  to {
+    opacity: 0.85;
+    transform: scale(1) rotate(-14deg);
+  }
+}
+
+/* ── строчки ── */
+.fields {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.greet {
+  position: absolute;
+  left: 56%;
+  top: 40%;
+  margin: 0;
+  font-size: 3.2cqw;
+  line-height: 1;
+  transform: rotate(-2deg);
+}
+.line {
+  position: absolute;
+  left: 56.3%;
+  width: 37.2%;
+  pointer-events: auto;
+  padding: 0 0.4cqw;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-hand);
+  font-size: 2.5cqw;
+  border-radius: 0;
+  outline: none;
+  transition: background-color 0.25s;
+}
+.line::placeholder {
+  color: rgba(102, 12, 35, 0.38);
+}
+.line:focus {
+  background: rgba(237, 167, 177, 0.18);
+}
+/* текст стоит на нарисованной линии: низ поля = линия */
+.l1 {
+  top: calc(52.5% - 4.6%);
+  height: 4.6%;
+}
+.l2 {
+  top: calc(57.8% - 4.6%);
+  height: 4.6%;
+}
+/* сообщение — три нижние строчки, межстрочный = шаг линий (5.4% высоты = 3.18cqw) */
+.l3 {
+  top: calc(63.2% - 4.4%);
+  height: calc(74.1% - 63.2% + 4.4% + 0.6%);
+  line-height: 3.18cqw;
+  padding-top: 0.6cqw;
+  resize: none;
+  overflow: hidden;
+}
+
+.foot {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 18px;
+  margin-top: 30px;
+}
+.ok {
+  margin: 0;
+  font-size: 28px;
+  color: var(--pink);
+}
+.err {
+  margin: 0;
+  color: #e57a8c;
+  font-size: 14px;
+}
+
+/* ── телефон: открытка — картинкой, строчки — под ней, как обратная сторона ── */
+@media (max-width: 720px) {
+  .card {
+    transform: rotate(-1.5deg);
+  }
+  .fields {
+    position: static;
+    display: grid;
+    gap: 6px;
+    margin-top: 22px;
+    padding: 18px 16px 10px;
+    background: repeating-linear-gradient(to bottom, transparent 0 33px, rgba(102, 12, 35, 0.35) 33px 34px) 0 52px, var(--paper);
+    color: var(--ink);
+    pointer-events: auto;
+    box-shadow: 0 24px 40px -20px rgba(0, 0, 0, 0.6);
+  }
+  .greet {
+    position: static;
+    font-size: 24px;
+    margin-bottom: 4px;
+  }
+  .line {
+    position: static;
+    width: 100%;
+    height: 34px;
+    font-size: 21px;
+    line-height: 34px;
+    padding: 0 4px;
+  }
+  .l3 {
+    height: 102px;
+    line-height: 34px;
+    padding-top: 0;
+  }
+  .foot {
+    justify-content: center;
+  }
+}

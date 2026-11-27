@@ -1,0 +1,291 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  color: var(--fg);
+  transition: background-color 0.4s, transform 0.55s var(--ease-out);
+}
+/* наверху страницы шапка прозрачная, после прокрутки — с фоном */
+/* после прокрутки шапка — лист бумаги с оторванным нижним краем */
+.header[data-solid="1"] {
+  background: var(--bg);
+}
+.tear {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.header[data-solid="1"] .tear {
+  opacity: 1;
+}
+/* рваный край под шапкой — сжат по высоте, чтобы шапка оставалась тонкой */
+.tearEdge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 0;
+  background: inherit;
+  transform: scaleY(0.5);
+  transform-origin: top;
+}
+/* открытое мобильное меню: без фона и blur (иначе fixed-меню обрежется по шапке) */
+.header[data-open="1"] {
+  color: var(--cream);
+}
+.header[data-open="1"] .mark {
+  color: var(--pink);
+}
+.header[data-open="1"] .word {
+  color: var(--cream);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: var(--header-h);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+}
+.mark {
+  display: grid;
+  place-items: center;
+  color: var(--pink);
+  transition: transform 0.6s var(--ease-paper);
+}
+.logo:hover .mark {
+  transform: rotate(-14deg) scale(1.08);
+}
+.bug {
+  width: 26px;
+  height: auto;
+}
+.word {
+  width: 140px;
+  aspect-ratio: 793 / 205;
+  color: var(--fg);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 38px);
+}
+.link {
+  padding: 6px 0;
+  font-size: 13.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0.85;
+  transition: opacity 0.25s, color 0.25s;
+}
+.link:hover {
+  opacity: 1;
+}
+.link[data-active="1"] {
+  color: var(--pink);
+  opacity: 1;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+.theme,
+.cart {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  transition: background-color 0.25s;
+}
+.theme:hover,
+.cart:hover {
+  background: color-mix(in srgb, var(--fg) 10%, transparent);
+}
+.theme svg {
+  overflow: visible;
+}
+.sun {
+  fill: currentColor;
+  transition: transform 0.6s var(--ease-paper);
+  transform-origin: 12px 12px;
+}
+.rays line {
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.rays {
+  transform-origin: 12px 12px;
+  transition: transform 0.6s var(--ease-paper), opacity 0.3s;
+}
+.moonCut {
+  fill: var(--bg);
+  transform-origin: 12px 12px;
+  transition: transform 0.6s var(--ease-paper);
+  transform: translate(10px, -10px) scale(0.2);
+}
+/* иконка показывает текущую тему: месяц — тёмная, солнце — светлая */
+.theme[data-theme="dark"] .sun {
+  transform: scale(1.5);
+}
+.theme[data-theme="dark"] .rays {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+.theme[data-theme="dark"] .moonCut {
+  transform: translate(0, 0) scale(1);
+}
+
+.badge {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--pink);
+  color: var(--burgundy);
+  font-size: 11px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  animation: bump 0.6s var(--ease-paper);
+}
+@keyframes bump {
+  0% {
+    transform: scale(0.4) rotate(-20deg);
+  }
+  60% {
+    transform: scale(1.25) rotate(6deg);
+  }
+}
+
+/* ── бургер и мобильное меню ── */
+.burger {
+  display: none;
+  width: 40px;
+  height: 40px;
+  position: relative;
+}
+.burger span {
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  height: 1.6px;
+  background: currentColor;
+  transition: transform 0.45s var(--ease-out);
+}
+.burger span:first-child {
+  top: 16px;
+}
+.burger span:last-child {
+  top: 23px;
+}
+.burger[aria-expanded="true"] span:first-child {
+  transform: translateY(3.5px) rotate(45deg);
+}
+.burger[aria-expanded="true"] span:last-child {
+  transform: translateY(-3.5px) rotate(-45deg);
+}
+
+.menu {
+  --cx: 90vw;
+  --cy: 40px;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 100px 28px 40px;
+  background: var(--burgundy);
+  color: var(--cream);
+  clip-path: circle(0 at var(--cx) var(--cy));
+  transition: clip-path 0.7s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s 0.7s;
+  visibility: hidden;
+  pointer-events: auto;
+}
+.menu::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  -webkit-mask: url("/brand/tile-bugs.svg") 0 0 / 120px repeat;
+  mask: url("/brand/tile-bugs.svg") 0 0 / 120px repeat;
+  opacity: 0.07;
+}
+.menu[data-open="1"] {
+  clip-path: circle(150vmax at var(--cx) var(--cy));
+  visibility: visible;
+  transition: clip-path 0.8s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.menuNav {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.menuLink {
+  font-family: var(--font-serif);
+  font-size: clamp(34px, 10vw, 54px);
+  line-height: 1.25;
+  padding: 6px 0;
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition: opacity 0.3s, transform 0.3s;
+}
+.menu[data-open="1"] .menuLink {
+  opacity: 1;
+  transform: none;
+  /* список появляется после того, как круг раскрылся */
+  transition: opacity 0.6s var(--ease-out), transform 0.7s var(--ease-paper);
+  transition-delay: calc(0.45s + var(--i) * 0.07s);
+}
+.menuNote {
+  position: relative;
+  margin: 40px 0 0;
+  font-size: 26px;
+  color: var(--pink);
+  opacity: 0;
+  transition: opacity 0.5s 0.9s;
+}
+.menu[data-open="1"] .menuNote {
+  opacity: 1;
+}
+
+@media (max-width: 960px) {
+  .nav {
+    display: none;
+  }
+  .burger {
+    display: block;
+  }
+  .word {
+    width: 120px;
+  }
+}
+@media (min-width: 961px) {
+  .menu {
+    display: none;
+  }
+}

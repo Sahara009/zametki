@@ -1,0 +1,202 @@
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--burgundy-2);
+}
+.bg,
+.fg {
+  position: absolute;
+  inset: -4%;
+  will-change: transform;
+}
+.bg {
+  transform: scale(1.08);
+}
+.bg picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.bg img,
+.fg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+.fg {
+  z-index: 2;
+  transform: scale(1.08);
+}
+.motes {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: radial-gradient(80% 60% at 50% 38%, transparent 30%, rgba(29, 29, 27, 0.35) 100%),
+    linear-gradient(to bottom, rgba(29, 29, 27, 0.45) 0%, transparent 18%, transparent 70%, var(--bg) 100%);
+  pointer-events: none;
+}
+
+.copy {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(var(--header-h) + 7vh) var(--gutter) 0;
+  text-align: center;
+  will-change: transform, opacity;
+}
+/* название «пишется»: маска раскрывается слева направо, по краю бежит перо-блик */
+@property --w {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+.title {
+  --w: 0;
+  position: relative;
+  margin: 0;
+  filter: drop-shadow(0 6px 22px rgba(40, 0, 10, 0.6));
+  width: min(760px, 86vw);
+}
+.hero[data-ready="1"] .title {
+  animation: write 1.9s cubic-bezier(0.5, 0.05, 0.3, 1) 0.1s forwards;
+}
+@keyframes write {
+  to {
+    --w: 1;
+  }
+}
+.word {
+  width: 100%;
+  aspect-ratio: 793 / 205;
+  color: var(--cream);
+  clip-path: inset(-20% calc((1 - var(--w)) * 100%) -20% 0);
+}
+.nib {
+  position: absolute;
+  left: calc(var(--w) * 100%);
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffbe0 0%, rgba(250, 240, 170, 0.6) 35%, transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+}
+.hero[data-ready="1"] .nib {
+  animation: nib 1.9s linear 0.1s forwards, wobble 0.23s ease-in-out 0.1s 8 alternate;
+}
+@keyframes nib {
+  5%,
+  88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes wobble {
+  from {
+    transform: translateY(-22px) scale(0.8);
+  }
+  to {
+    transform: translateY(18px) scale(1.15);
+  }
+}
+.sub {
+  margin: 22px 0 0;
+  font-size: clamp(12px, 1.25vw, 16px);
+  letter-spacing: 0.08em;
+  line-height: 1.35;
+  color: var(--cream);
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition: opacity 0.8s var(--ease-out) 1.4s, transform 0.8s var(--ease-out) 1.4s;
+}
+.ctas {
+  margin-top: auto;
+  margin-bottom: 8vh;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition: opacity 0.8s var(--ease-out) 1.7s, transform 0.8s var(--ease-out) 1.7s;
+}
+.hero[data-ready="1"] .sub,
+.hero[data-ready="1"] .ctas {
+  opacity: 1;
+  transform: none;
+}
+
+.scroll {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: 28px;
+  width: 26px;
+  height: 42px;
+  margin-left: -13px;
+  border: 1.5px solid rgba(250, 250, 212, 0.6);
+  border-radius: 14px;
+}
+.scroll span {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  width: 3px;
+  height: 8px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--cream);
+  animation: scrolly 1.8s var(--ease-in-out) infinite;
+}
+@keyframes scrolly {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .bg img,
+  .fg img {
+    object-position: 46% 70%;
+  }
+  .ctas {
+    margin-bottom: 12vh;
+    flex-direction: column;
+    width: 100%;
+    max-width: 340px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title {
+    --w: 1;
+  }
+}

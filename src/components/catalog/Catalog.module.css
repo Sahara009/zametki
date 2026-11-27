@@ -1,0 +1,127 @@
+/* каталог: просто, по-журнальному — заголовок, строка фильтров, сетка */
+.page {
+  padding-top: calc(var(--header-h) + 18px);
+  padding-bottom: 120px;
+}
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.head :global(.eyebrow) {
+  margin: 0;
+}
+.title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(40px, 5vw, 68px);
+  line-height: 1;
+}
+.count {
+  font-family: var(--font-sans);
+  font-size: 0.28em;
+  vertical-align: super;
+  opacity: 0.55;
+  letter-spacing: 0.04em;
+}
+
+/* строка фильтров: просто слова, активное — с волнистой линией */
+.bar {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin: 22px 0 34px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.chips {
+  display: flex;
+  gap: clamp(14px, 2vw, 28px);
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 4px 2px 8px;
+}
+.chip {
+  position: relative;
+  flex: none;
+  padding: 2px 0;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.55;
+  transition: opacity 0.3s;
+}
+.chip:hover {
+  opacity: 0.9;
+}
+.chip[data-on="1"] {
+  opacity: 1;
+  color: var(--pink);
+}
+:global(html[data-theme="light"]) .chip[data-on="1"] {
+  color: var(--burgundy);
+}
+.chip[data-on="1"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 6px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='6'%3E%3Cpath d='M0 3 Q5 0 10 3 T20 3' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E") 0 0 / 20px 6px repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='6'%3E%3Cpath d='M0 3 Q5 0 10 3 T20 3' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E") 0 0 / 20px 6px repeat-x;
+  animation: chipLine 0.5s var(--ease-out);
+}
+@keyframes chipLine {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.sort select {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 6px 18px 6px 4px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  opacity: 0.75;
+}
+.sort option {
+  color: var(--ink);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: clamp(28px, 3vw, 48px) clamp(18px, 2.2vw, 32px);
+}
+.empty {
+  font-size: 28px;
+  color: var(--pink);
+  text-align: center;
+  padding: 80px 0;
+}
+@media (max-width: 700px) {
+  .bar {
+    top: calc(var(--header-h) - 6px);
+  }
+  .sort {
+    display: none;
+  }
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 26px 12px;
+  }
+}

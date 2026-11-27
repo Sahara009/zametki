@@ -1,0 +1,60 @@
+/* высота полосы края; svg «обрезается» (slice) — волокна не растягиваются по ширине */
+.edge,
+.sheet {
+  --eh: 72px;
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: var(--eh);
+  pointer-events: none;
+  z-index: 2;
+}
+.edge {
+  overflow: visible;
+}
+.edge[data-side="top"],
+.sheet[data-side="top"] {
+  bottom: calc(100% - 2px);
+}
+.edge[data-side="bottom"],
+.sheet[data-side="bottom"] {
+  top: calc(100% - 2px);
+  transform: scaleY(-1);
+}
+
+/* сам лист у края = фон секции: тот же цвет, узор и крапинки */
+.sheet {
+  z-index: 3;
+  background: inherit;
+  -webkit-mask: var(--edge-mask) center bottom / max(100%, calc(var(--eh) * 33.334)) var(--eh) no-repeat;
+  mask: var(--edge-mask) center bottom / max(100%, calc(var(--eh) * 33.334)) var(--eh) no-repeat;
+}
+/* кромка чуть приподнята — темнее у самого разрыва */
+.sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.16) 40%, rgba(0, 0, 0, 0) 80%);
+}
+/* у секций с зернистой бумагой то же зерно и на крае */
+:global(.paper-grain) > .sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--grain-img, url("/textures/paper.png")) 0 0 / 512px auto repeat;
+  mix-blend-mode: var(--grain-blend, soft-light);
+  opacity: 0.55;
+}
+
+.shadow {
+  fill: rgba(0, 0, 0, 0.32);
+}
+.edge[data-side="bottom"] .shadow {
+  fill: rgba(0, 0, 0, 0.22);
+}
+@media (max-width: 700px) {
+  .edge,
+  .sheet {
+    --eh: 54px;
+  }
+}
