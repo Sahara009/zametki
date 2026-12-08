@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { PRODUCTS } from "@/lib/data";
 import { priceOf, rub, sanitizeConfig } from "@/lib/pricing";
+import { applyGift, checkPromo } from "@/lib/advent";
 import { makeId, notifyTelegram, rateLimited, saveRecord, str } from "@/lib/server";
 
 export const runtime = "nodejs";
@@ -44,9 +45,21 @@ export async function POST(req: Request) {
   }
   if (!items.length) return NextResponse.json({ error: "Корзина пуста" }, { status: 400 });
 
-  const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+  const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
+
+  // промокод из адвент-календаря: проверяем дату и пересчитываем сумму сами
+  let promo: { code: string; title: string; discount: number } | null = null;
+  const rawPromo = str(body.promo, 24);
+  if (rawPromo) {
+    const chk = checkPromo(rawPromo);
+    if (!chk.ok) return NextResponse.json({ error: chk.reason }, { status: 400 });
+    const { discount } = applyGift(subtotal, chk.gift);
+    promo = { code: chk.gift.code, title: chk.gift.title, discount };
+  }
+  const total = subtotal - (promo?.discount ?? 0);
+
   const id = makeId("ZJ");
-  const order = { id, createdAt: new Date().toISOString(), status: "new", customer, items, total };
+  const order = { id, createdAt: new Date().toISOString(), status: "new", customer, items, subtotal, promo, total };
 
   await saveRecord("orders", id, order);
   await notifyTelegram(
@@ -58,6 +71,7 @@ export async function POST(req: Request) {
         (i) =>
           `• ${i.title} ×${i.qty} — ${rub(i.price * i.qty)} [${i.config.format}/${i.config.leather}/${i.config.color}/${i.config.paper}/шнур ${i.config.cord}${i.config.pockets?.length ? `, кармашки: ${i.config.pockets.join("/")}` : ""}${i.config.initials ? "/" + i.config.initials : ""}${i.config.charms.length ? "/шармы: " + i.config.charms.join(",") : ""}]`,
       ),
+      promo ? `🗝 Адвент: ${promo.code} — ${promo.title}${promo.discount ? ` (−${rub(promo.discount)})` : " — положить в коробку"}` : "",
       customer.comment ? `Комментарий: ${customer.comment}` : "",
     ]
       .filter(Boolean)

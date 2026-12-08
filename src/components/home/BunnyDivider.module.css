@@ -1,0 +1,77 @@
+.divider {
+  --u: clamp(0.5px, 0.04vw + 0.36px, 0.78px); /* размер на пиксель исходной картинки */
+  --c1: var(--pink);
+  --c2: var(--olive);
+  /* цикл: 6 прыжков с шагом --step, потом пауза ~3 с */
+  --step: 0.9s;
+  --cycle: calc(var(--step) * 6 + 3s);
+  position: relative;
+  padding-block: clamp(40px, 6vw, 80px) clamp(90px, 9vw, 130px); /* снизу место под рваный край следующей секции */
+  display: flex;
+  justify-content: center;
+}
+:global(html[data-theme="light"]) .divider {
+  --c1: var(--burgundy);
+}
+.row {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(10px, 2.4vw, 34px);
+}
+.bunny {
+  position: relative;
+  display: block;
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  margin-bottom: calc(var(--lift) * var(--u));
+  color: var(--c1);
+}
+.bunny:nth-child(even) {
+  color: var(--c2);
+}
+.svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+  overflow: visible;
+  transform-origin: 50% 100%;
+  /* прыжок занимает ~0.7 с в начале цикла, остальное время заяц стоит */
+  animation: hop var(--cycle) cubic-bezier(0.3, 0, 0.3, 1) infinite;
+  animation-delay: calc(var(--order) * var(--step));
+  animation-play-state: paused;
+}
+.divider[data-on="1"] .svg {
+  animation-play-state: running;
+}
+@keyframes hop {
+  0% {
+    transform: none;
+  }
+  1.6% {
+    transform: scale(1.08, 0.86);
+  }
+  4.6% {
+    transform: translateY(-30px) rotate(-8deg) scale(0.97, 1.05);
+  }
+  7.4% {
+    transform: scale(1.06, 0.92);
+  }
+  8.6%,
+  100% {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .svg {
+    animation: none;
+  }
+}
+@media (max-width: 600px) {
+  .divider {
+    --u: 0.34px;
+  }
+  .row {
+    gap: 8px;
+  }
+}

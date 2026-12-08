@@ -3,12 +3,19 @@ import path from "node:path";
 
 /**
  * Простое хранилище заявок на диске (data/orders, data/messages) + уведомление в Telegram.
- * Для продакшена на serverless-хостинге замените запись в файл на БД (Postgres/Prisma и т. п.).
+ * На Vercel и других serverless-хостингах папка проекта только для чтения: там пишем во временную /tmp
+ * (файлы живут недолго), а главным каналом остаётся Telegram. Для продакшена — БД (Postgres и т. п.).
+ * Ошибка записи не ломает заказ: покупатель всё равно получит «письмо отправлено».
  */
 export async function saveRecord(kind: "orders" | "messages", id: string, data: unknown) {
-  const dir = path.join(process.cwd(), "data", kind);
-  await mkdir(dir, { recursive: true });
-  await writeFile(path.join(dir, `${id}.json`), JSON.stringify(data, null, 2), "utf8");
+  const base = process.env.VERCEL ? "/tmp" : process.cwd();
+  try {
+    const dir = path.join(base, "data", kind);
+    await mkdir(dir, { recursive: true });
+    await writeFile(path.join(dir, `${id}.json`), JSON.stringify(data, null, 2), "utf8");
+  } catch (e) {
+    console.error("saveRecord failed", e);
+  }
 }
 
 export async function notifyTelegram(text: string) {

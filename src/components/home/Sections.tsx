@@ -3,7 +3,22 @@ import { COLORS, LEATHERS, PRODUCTS } from "@/lib/data";
 import ProductCard from "../catalog/ProductCard";
 import Notebook from "../notebook/Notebook";
 import TornEdge from "../paper/TornEdge";
+import StoryTypewriter, { type TypeLine } from "./StoryTypewriter";
 import s from "./Sections.module.css";
+
+const STORY: TypeLine[] = [
+  { as: "h2", className: "h2 serif caps", text: "У всего своя история", speed: 34 },
+  {
+    className: "lead",
+    speed: 7,
+    text: "Иногда самые интересные дни начинаются совершенно обычно. Выходишь за кофе, сворачиваешь не туда, находишь что-то красивое по дороге. А потом почему-то вспоминаешь именно этот день.",
+  },
+  {
+    className: "lead",
+    speed: 7,
+    text: "Мы любим спонтанные планы, странные находки и фотографии, на которых всё немного смазано. Любим сохранять билеты, оставлять записки и спустя время случайно на них натыкаться.",
+  },
+];
 
 export function Featured() {
   const list = PRODUCTS.filter((p) => !p.drop).slice(0, 4);
@@ -74,64 +89,19 @@ export function Materials() {
   );
 }
 
-export function Packaging() {
-  return (
-    <section className={`section ${s.pack}`}>
-      <div className={`container ${s.packGrid}`}>
-        <div data-reveal>
-          <p className="eyebrow">упаковка</p>
-          <h2 className="h2">Открывать — тоже часть истории</h2>
-          <p className="lead">
-            Каждый блокнот приезжает в коробке с нашей иллюстрацией, открыткой и наклейками. Есть загадочная лесная
-            и светлая — в двух цветах: оливковом и розовом.
-          </p>
-          <span className="tag" style={{ marginTop: 24 }}>
-            made to be carried
-            <br />
-            made to be kept
-          </span>
-        </div>
-        {/* две коробки: переключатель без JS (радио + :checked) */}
-        <div className={s.boxes} data-reveal style={{ ["--d" as string]: "0.1s" }}>
-          <input type="radio" name="zj-box" id="zj-box-a" className={s.boxRadio} defaultChecked />
-          <input type="radio" name="zj-box" id="zj-box-b" className={s.boxRadio} />
-          <input type="radio" name="zj-box" id="zj-box-c" className={s.boxRadio} />
-          <div className={s.boxStage}>
-            <img src="/images/box-photo.webp" alt="Коробка zametki.journal с лесной иллюстрацией" className={`${s.boxImg} ${s.boxMain}`} loading="lazy" />
-            <img src="/images/box-olive.webp" alt="Оливковая коробка zametki.journal, открытая, с открыткой внутри" className={s.boxImg} loading="lazy" />
-            <img src="/images/box-pink.webp" alt="Розовая коробка zametki.journal, открытая, с открыткой внутри" className={s.boxImg} loading="lazy" />
-          </div>
-          <div className={s.boxTabs}>
-            <label htmlFor="zj-box-a">лесная</label>
-            <label htmlFor="zj-box-b">оливковая</label>
-            <label htmlFor="zj-box-c">розовая</label>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export function AboutTeaser() {
   return (
     <section className={`section paper-grain ${s.about}`}>
       <TornEdge seed={5} color="var(--bg)" />
       <div className={`container ${s.aboutGrid}`}>
         <span className={`mask ${s.princess}`} style={{ ["--m" as string]: "url(/brand/ill-princess.svg)" }} aria-hidden data-reveal />
-        <div data-reveal style={{ ["--d" as string]: "0.1s" }}>
-          <h2 className="h2 serif caps">У всего своя история</h2>
-          <p className="lead">
-            Иногда самые интересные дни начинаются совершенно обычно. Выходишь за кофе, сворачиваешь не туда, находишь что-то красивое по
-            дороге. А потом почему-то вспоминаешь именно этот день.
-          </p>
-          <p className="lead">
-            Мы любим спонтанные планы, странные находки и фотографии, на которых всё немного смазано. Любим сохранять билеты, оставлять
-            записки и спустя время случайно на них натыкаться.
-          </p>
-          <p className={`hand ${s.sign}`}>Хорошо, что мы это записали</p>
-          <Link href="/about" className="btn">
-            О нас
-          </Link>
+        <div>
+          <StoryTypewriter lines={STORY}>
+            <p className={`hand ${s.sign}`}>Хорошо, что мы это записали</p>
+            <Link href="/about" className="btn">
+              О нас
+            </Link>
+          </StoryTypewriter>
         </div>
       </div>
     </section>

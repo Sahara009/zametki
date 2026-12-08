@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import ContactPostcard from "@/components/ContactPostcard";
 import { SITE } from "@/lib/site";
 import s from "./contacts.module.css";
 
-export const metadata: Metadata = { title: "Контакты" };
+export const metadata: Metadata = pageMeta({
+  title: "Контакты",
+  description: "Напишите нам: вопрос про кожу, идея для особенного блокнота или подарок к дате — ответим и поможем собрать.",
+  path: "/contacts",
+});
 
 export default function ContactsPage() {
   return (

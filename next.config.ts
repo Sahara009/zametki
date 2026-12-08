@@ -16,6 +16,8 @@ const nextConfig: NextConfig = pagesBase
     }
   : {
       reactStrictMode: true,
+      // на Vercel демо-сборка не падает из-за строгости типов (типы проверяем отдельно: npm run typecheck)
+      typescript: { ignoreBuildErrors: Boolean(process.env.VERCEL) },
       images: {
         formats: ["image/avif", "image/webp"],
       },

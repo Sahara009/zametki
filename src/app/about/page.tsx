@@ -1,8 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
+import ReliefReveal from "@/components/relief/ReliefReveal";
+import PhotoCollage from "@/components/about/PhotoCollage";
 import s from "./about.module.css";
 
-export const metadata: Metadata = { title: "О нас" };
+export const metadata: Metadata = pageMeta({
+  title: "О нас",
+  description: "Кто шьёт блокноты zametki.journal и как они рождаются: выбираем кожу, кроим и шьём вручную, бережно упаковываем.",
+  path: "/about",
+});
 
 const STEPS = [
   { n: "01", t: "Выбираем кожу", d: "Трогаем, гнём, смотрим на свет. Берём только ту, что красиво стареет." },
@@ -11,16 +18,13 @@ const STEPS = [
   { n: "04", t: "Упаковываем", d: "Коробка с иллюстрацией, открытка, наклейки — и немного волшебства." },
 ];
 
-// Места под фотосет: замените src на реальные фото (public/images/team-*.webp)
-const PHOTOS = [
-  { cap: "мастерская", rot: -3 },
-  { cap: "мы", rot: 2 },
-  { cap: "кожа и нитки", rot: -1.5 },
-];
 
 export default function AboutPage() {
   return (
     <>
+      {/* длинная зона: первый экран + фото; рельеф проступает под курсором и при прокрутке */}
+      <div className={s.reliefZone}>
+      <ReliefReveal strength={1.3} />
       <section className={`container ${s.hero}`}>
         <div>
           <p className="eyebrow">о нас</p>
@@ -39,16 +43,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className={`container ${s.photos}`}>
-        {PHOTOS.map((p, i) => (
-          <figure key={p.cap} className={s.photo} style={{ ["--rot" as string]: `${p.rot}deg`, ["--d" as string]: `${i * 0.08}s` }} data-reveal>
-            <div className={s.frame}>
-              <span className="hand">фотосет скоро</span>
-            </div>
-            <figcaption className="hand">{p.cap}</figcaption>
-          </figure>
-        ))}
-      </section>
+      </div>
+
+      {/* фотосет — коллаж-скрапбук: рамки с фото, бирка, записка, звёзды */}
+      <PhotoCollage />
 
       <section className={`section pat pat--mark ${s.process}`}>
         <div className="container">

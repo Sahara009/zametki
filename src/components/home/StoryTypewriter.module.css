@@ -1,0 +1,77 @@
+.tw {
+  cursor: default;
+}
+.line {
+  position: relative;
+}
+/* ненапечатанное занимает своё место, но не видно — вёрстка не прыгает */
+.rest {
+  visibility: hidden;
+}
+/* каретка нулевой ширины: тонкая черта, не сдвигает текст */
+.caret {
+  display: none;
+  position: relative;
+  width: 0;
+  height: 1em;
+}
+.caret::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 0.12em;
+  width: 2px;
+  height: 1em;
+  background: currentColor;
+  opacity: 0.8;
+  animation: blink 0.9s steps(1) infinite;
+}
+.line[data-state="typing"] .caret {
+  display: inline-block;
+}
+/* пока секция ещё не начала печататься — показываем каретку в самом начале */
+.tw[data-state="idle"] .line:first-of-type .caret,
+.tw[data-state="typing"] .line[data-state="idle"]:first-of-type .caret {
+  display: inline-block;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* «удар» литеры: буква появляется с микросдвигом и чуть темнее, как оттиск ленты */
+.strike {
+  display: inline-block;
+  white-space: pre;
+  animation: strike 0.16s ease-out;
+}
+@keyframes strike {
+  from {
+    opacity: 0.2;
+    transform: translateY(-0.08em) scale(1.08);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* подпись и кнопка появляются, когда всё напечатано: подпись «пишется» слева направо */
+.after > * {
+  opacity: 0;
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+}
+.tw[data-state="done"] .after > * {
+  opacity: 1;
+}
+.after :global(.hand) {
+  clip-path: inset(-20% 100% -20% 0);
+  transition: clip-path 1.4s var(--ease-in-out), opacity 0.3s;
+}
+.tw[data-state="done"] .after :global(.hand) {
+  clip-path: inset(-20% -5% -20% 0);
+}
+.tw[data-state="done"] .after > :nth-child(2) {
+  transition-delay: 1.1s;
+}

@@ -1,0 +1,131 @@
+/* кремовый лист: секция длинная, сцена закреплена, прокрутка «ведёт ручку» */
+.writing {
+  position: relative;
+  height: 280vh;
+  background: var(--cream);
+  color: var(--burgundy);
+}
+.pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  padding-top: var(--header-h);
+}
+.page {
+  position: absolute;
+  inset: var(--header-h) 0 0;
+}
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.bug {
+  position: absolute;
+  left: -13px;
+  top: -16px;
+  width: 26px;
+  height: 32px;
+  color: var(--burgundy);
+  opacity: 0;
+  transition: opacity 0.4s;
+  will-change: transform;
+  filter: drop-shadow(0 3px 3px rgba(61, 10, 23, 0.25));
+  pointer-events: none;
+}
+.hint {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 18px;
+  margin: 0;
+  font-size: 20px;
+  opacity: 0.55;
+  transition: opacity 0.5s;
+}
+
+/* бордовая плашка выезжает справа, как на странице брендбука */
+.card {
+  --k: 0;
+  position: absolute;
+  top: calc(var(--header-h) + 8vh);
+  bottom: 8vh;
+  right: 0;
+  width: min(36vw, 520px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 18px;
+  padding: clamp(28px, 4vw, 64px);
+  background: var(--burgundy);
+  color: var(--cream);
+  transform: translate3d(calc((1 - var(--k)) * 105%), 0, 0);
+  box-shadow: -30px 0 60px -30px rgba(61, 10, 23, 0.5);
+}
+.card :global(.eyebrow) {
+  margin: 0;
+  color: var(--pink);
+}
+.cardTitle {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(28px, 3vw, 46px);
+  line-height: 1.04;
+  text-transform: uppercase;
+  text-shadow: var(--round-stroke);
+}
+.cardText {
+  margin: 0;
+  opacity: 0.85;
+  max-width: 34ch;
+}
+
+/* без анимации (или без WebGL): весь текст сразу, плашка на месте */
+.still {
+  display: none;
+}
+.writing[data-mode="still"] {
+  height: auto;
+}
+.writing[data-mode="still"] .pin {
+  position: relative;
+  height: min(100vh, 900px);
+}
+.writing[data-mode="still"] .canvas,
+.writing[data-mode="still"] .bug,
+.writing[data-mode="still"] .hint {
+  display: none;
+}
+.writing[data-mode="still"] .still {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  -webkit-mask: url("/brand/pattern-script.svg") center / contain no-repeat;
+  mask: url("/brand/pattern-script.svg") center / contain no-repeat;
+}
+.writing[data-mode="still"] .card {
+  --k: 1;
+}
+
+@media (max-width: 760px) {
+  .writing {
+    height: 320vh;
+  }
+  .card {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    padding: 28px 22px 34px;
+    transform: translate3d(0, calc((1 - var(--k)) * 105%), 0);
+    box-shadow: 0 -30px 60px -30px rgba(61, 10, 23, 0.5);
+  }
+  .hint {
+    font-size: 17px;
+  }
+}

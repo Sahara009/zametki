@@ -1,3 +1,9 @@
+/* зона с проступающим рельефом: первый экран и фото */
+.reliefZone {
+  position: relative;
+  isolation: isolate;
+  padding-bottom: 40px;
+}
 .hero {
   display: grid;
   grid-template-columns: 1.3fr 1fr;
@@ -12,13 +18,13 @@
 .hero .lead {
   margin: 22px 0 0;
 }
-/* цвета брендбука: розовый лист, бордовый рисунок */
+/* рисунок без подложки: на тёмной теме нежно-розовый, на светлой — бордовый */
 .writerBox {
-  padding: clamp(24px, 4vw, 48px);
-  background: var(--pink);
-  color: var(--burgundy);
-  box-shadow: inset 0 0 0 clamp(8px, 1.2vw, 14px) var(--burgundy);
+  color: var(--pink);
   animation: pageIn 1.2s var(--ease-out) 0.2s backwards;
+}
+:global(html[data-theme="light"]) .writerBox {
+  color: var(--burgundy);
 }
 .writer {
   width: 100%;

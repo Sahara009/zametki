@@ -1,19 +1,94 @@
 .section {
-  background: var(--bg);
+  background: var(--pink);
+  color: var(--burgundy);
+}
+/* слева сверху — подпись и текст, справа — платок с листиками (как в референсе) */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: start;
 }
 .head {
-  text-align: center;
-  margin-bottom: clamp(48px, 7vw, 88px);
+  max-width: 400px;
+  padding-top: clamp(4px, 2vw, 32px);
 }
-.head .eyebrow {
-  margin: 0 0 10px;
+.label {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  letter-spacing: 0.02em;
+}
+.title2 {
+  margin: 18px 0 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(26px, 2.4vw, 36px);
+  line-height: 1.08;
+  text-transform: uppercase;
+  text-shadow: var(--round-stroke);
+}
+.quote {
+  margin: 18px 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.45;
+  opacity: 0.9;
 }
 
+/* «стол»: платок и листики поверх него */
+.table {
+  position: relative;
+  height: clamp(560px, 46vw, 700px);
+}
+.lace {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(100%, 680px);
+  translate: -50% -50%;
+  rotate: -7deg;
+  filter: drop-shadow(0 18px 30px rgba(102, 12, 35, 0.22));
+  pointer-events: none;
+  user-select: none;
+}
 .grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(20px, 3vw, 44px);
-  align-items: start;
+  position: absolute;
+  inset: 0;
+}
+.grid > .wrap {
+  position: absolute;
+  width: clamp(220px, 19vw, 260px);
+  /* сдвиг из стопки: --q от 0 до 1 при прокрутке, плюс выезд при наведении */
+  translate: calc(var(--dx, 0px) * var(--q, 0)) calc(var(--dy, 0px) * var(--q, 0));
+  transition: translate 0.2s linear;
+}
+/* листики лежат стопкой внахлёст, частично прячутся друг за друга */
+.grid > .wrap[data-pos="a"] {
+  left: 16%;
+  top: 6%;
+  z-index: 2;
+  --dx: -26px;
+  --dy: -6px;
+}
+.grid > .wrap[data-pos="b"] {
+  left: 37%;
+  top: 11%;
+  z-index: 1;
+  --dx: 44px;
+  --dy: 0px;
+}
+.grid > .wrap[data-pos="c"] {
+  left: 26%;
+  top: 34%;
+  z-index: 3;
+  --dx: 10px;
+  --dy: 36px;
+}
+/* наведённый листик выходит из-под соседей наверх */
+.grid > .wrap:hover {
+  z-index: 5;
 }
 
 /* лист бумаги */
@@ -24,8 +99,8 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 440px;
-  padding: 44px 30px 30px;
+  min-height: 320px;
+  padding: 34px 22px 22px;
   color: var(--ink-c);
   background-color: var(--paper);
   /* неровный (вырванный) верхний край */
@@ -46,15 +121,15 @@
   transform: rotate(var(--rot));
 }
 .wrap[data-reveal="in"]:hover {
-  transform: translate3d(0, -12px, 0) rotate(calc(var(--rot) * 0.2)) scale(1.015);
+  transform: translate3d(0, -18px, 0) rotate(calc(var(--rot) * 0.2)) scale(1.03);
   transition: transform 0.7s var(--ease-paper);
 }
 
 .leaf[data-variant="lined"] {
-  background-image: linear-gradient(to right, transparent 46px, rgba(237, 167, 177, 0.9) 46px 47.5px, transparent 47.5px),
+  background-image: linear-gradient(to right, transparent 36px, rgba(237, 167, 177, 0.9) 36px 37.5px, transparent 37.5px),
     repeating-linear-gradient(to bottom, transparent 0 31px, rgba(102, 12, 35, 0.14) 31px 32px);
   background-position: 0 0, 0 18px;
-  padding-left: 66px;
+  padding-left: 52px;
 }
 .leaf[data-variant="dots"] {
   background-image: radial-gradient(circle, rgba(102, 12, 35, 0.22) 1.1px, transparent 1.4px);
@@ -110,36 +185,36 @@
   opacity: 0.6;
 }
 .art {
-  width: 120px;
-  height: 120px;
-  margin: 18px 0 20px;
+  width: 76px;
+  height: 76px;
+  margin: 12px 0 14px;
   color: var(--burgundy);
   transition: transform 0.8s var(--ease-paper);
 }
 .artWide {
-  width: 150px;
+  width: 96px;
 }
 .wrap:hover .art {
   transform: rotate(-8deg) scale(1.05);
 }
 .date {
-  font-size: 92px;
+  font-size: 64px;
   line-height: 1;
-  margin: 12px 0 22px;
+  margin: 8px 0 14px;
   color: var(--burgundy);
 }
 .title {
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 400;
-  font-size: clamp(26px, 2.4vw, 34px);
+  font-size: clamp(21px, 1.7vw, 26px);
   line-height: 1.05;
   text-shadow: var(--round-stroke);
 }
 .note {
-  font-size: 22px;
+  font-size: 19px;
   line-height: 1.2;
-  margin: 12px 0 24px;
+  margin: 10px 0 18px;
   opacity: 0.88;
 }
 .more {
@@ -154,11 +229,46 @@
 }
 
 @media (max-width: 900px) {
-  .grid {
+  .layout {
     grid-template-columns: 1fr;
-    max-width: 440px;
-    margin-inline: auto;
-    gap: 36px;
+  }
+  .head {
+    max-width: 520px;
+  }
+  /* на телефоне листики идут лесенкой по платку */
+  .table {
+    height: auto;
+    padding: 30px 0 10px;
+  }
+  .lace {
+    top: 50%;
+    width: min(118%, 620px);
+  }
+  .grid {
+    position: relative;
+    display: grid;
+    gap: 26px;
+    justify-items: center;
+  }
+  .grid > .wrap,
+  .grid > .wrap[data-pos] {
+    position: relative;
+    inset: auto;
+    width: min(270px, 78vw);
+  }
+  .grid > .wrap[data-pos="a"] {
+    justify-self: start;
+  }
+  .grid > .wrap[data-pos="b"] {
+    justify-self: end;
+  }
+  /* на телефоне тоже внахлёст: следующий листик заходит на предыдущий */
+  .grid {
+    gap: 0;
+  }
+  .grid > .wrap[data-pos="b"],
+  .grid > .wrap[data-pos="c"] {
+    margin-top: -64px;
   }
   .leaf {
     min-height: 0;

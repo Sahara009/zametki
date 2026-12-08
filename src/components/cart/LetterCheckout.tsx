@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { rub } from "@/lib/pricing";
+import { PROMO_KEY, applyGift, checkPromo } from "@/lib/advent";
 import type { CartItem } from "@/lib/store";
 import s from "./Letter.module.css";
 
@@ -20,7 +21,18 @@ export default function LetterCheckout({ items, total, onDone }: { items: CartIt
   const [err, setErr] = useState("");
   const [name, setName] = useState("");
   const form = useRef<HTMLFormElement>(null);
+  const [promo, setPromo] = useState("");
   const qty = items.reduce((a, i) => a + i.qty, 0);
+  // ключик из адвент-календаря: подставляем сохранённый промокод, сумму пересчитываем на лету
+  // (окончательно сумму всё равно считает сервер)
+  useEffect(() => {
+    try {
+      setPromo(localStorage.getItem(PROMO_KEY) ?? "");
+    } catch {}
+  }, []);
+  const chk = promo.trim() ? checkPromo(promo) : null;
+  const deal = chk?.ok ? applyGift(total, chk.gift) : null;
+  const sum = deal ? deal.total : total;
   const today = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long" }).format(new Date());
 
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -36,10 +48,14 @@ export default function LetterCheckout({ items, total, onDone }: { items: CartIt
         body: JSON.stringify({
           customer: Object.fromEntries(data.entries()),
           items: items.map((i) => ({ kind: i.kind, slug: i.slug, qty: i.qty, config: i.config })),
+          promo: promo.trim(),
         }),
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || "Не получилось отправить письмо");
+      try {
+        if (promo.trim()) localStorage.removeItem(PROMO_KEY);
+      } catch {}
       // даём анимации конверта доиграть
       const wait = Math.max(0, 2300 - (performance.now() - started));
       setTimeout(() => onDone(json.id), wait);
@@ -63,7 +79,7 @@ export default function LetterCheckout({ items, total, onDone }: { items: CartIt
         <p>
           Меня зовут{" "}
           <input name="name" required maxLength={80} autoComplete="name" placeholder="ваше имя" value={name} onChange={(e) => setName(e.target.value)} aria-label="Имя" />. Я хочу
-          забрать к себе {qty} {plural(qty)} на {rub(total)}.
+          забрать к себе {qty} {plural(qty)} на {deal && deal.discount > 0 ? <><del className={s.old}>{rub(total)}</del> {rub(sum)}</> : rub(total)}.
         </p>
         <p>
           Пришлите, пожалуйста, мой заказ через{" "}
@@ -81,6 +97,25 @@ export default function LetterCheckout({ items, total, onDone }: { items: CartIt
         </p>
         <p className={s.ps}>
           P.S. <textarea name="comment" rows={2} maxLength={1000} placeholder="пожелания, дата, к которой нужно успеть…" aria-label="Комментарий" />
+        </p>
+        <p className={s.ps}>
+          P.P.S. А ещё у меня есть ключик из адвента:{" "}
+          <input
+            name="promo"
+            value={promo}
+            onChange={(e) => setPromo(e.target.value.toUpperCase())}
+            maxLength={24}
+            placeholder="промокод (если есть)"
+            aria-label="Промокод"
+            autoComplete="off"
+            spellCheck={false}
+            className={s.promo}
+          />
+          {chk && (
+            <span className={chk.ok ? s.promoOk : s.promoBad} role="status">
+              {chk.ok ? ` — ${chk.gift.title}${chk.gift.kind === "gift" ? ", положим в коробку" : ""} ✓` : ` — ${chk.reason.toLowerCase()}`}
+            </span>
+          )}
         </p>
         <p className={s.sign}>
           С теплом, <span>{name || "…"}</span>

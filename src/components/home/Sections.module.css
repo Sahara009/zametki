@@ -49,84 +49,6 @@
   opacity: 0.75;
 }
 
-/* упаковка */
-.pack {
-  overflow: hidden;
-}
-.packGrid {
-  display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: clamp(32px, 6vw, 96px);
-  align-items: center;
-}
-.packGrid .lead {
-  margin: 20px 0 0;
-}
-.boxes {
-  position: relative;
-}
-.boxRadio {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-.boxStage {
-  position: relative;
-  display: grid;
-}
-.boxStage img {
-  grid-area: 1 / 1;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  transition: opacity 0.7s var(--ease-out), transform 0.9s var(--ease-paper);
-}
-.boxMain {
-  border-radius: var(--radius);
-  box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.7);
-}
-/* неактивные коробки спрятаны чуть повёрнутыми — выбранная «ложится» на место */
-.boxImg {
-  opacity: 0;
-  transform: translateY(24px) rotate(3deg) scale(0.94);
-}
-.boxImg:not(.boxMain) {
-  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.5));
-}
-.boxRadio:nth-of-type(1):checked ~ .boxStage .boxImg:nth-child(1),
-.boxRadio:nth-of-type(2):checked ~ .boxStage .boxImg:nth-child(2),
-.boxRadio:nth-of-type(3):checked ~ .boxStage .boxImg:nth-child(3) {
-  opacity: 1;
-  transform: none;
-}
-.boxTabs {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px;
-  margin-top: 22px;
-}
-.boxTabs label {
-  padding: 8px 18px;
-  border-radius: 999px;
-  font-family: var(--font-hand);
-  font-size: 22px;
-  cursor: pointer;
-  box-shadow: inset 0 0 0 1.5px var(--line);
-  transition: background-color 0.3s, color 0.3s;
-}
-.boxRadio:nth-of-type(1):checked ~ .boxTabs label:nth-child(1),
-.boxRadio:nth-of-type(2):checked ~ .boxTabs label:nth-child(2),
-.boxRadio:nth-of-type(3):checked ~ .boxTabs label:nth-child(3) {
-  background: var(--pink);
-  color: var(--burgundy);
-  box-shadow: none;
-}
-.boxRadio:focus-visible ~ .boxTabs label {
-  outline: 2px dashed var(--pink);
-  outline-offset: 3px;
-}
-
 /* о нас — тизер */
 /* фон по теме: на тёмном рисунок нежно-розовый, на светлом — бордовый */
 .about {
@@ -174,7 +96,6 @@
     flex-direction: column;
     align-items: start;
   }
-  .packGrid,
   .aboutGrid {
     grid-template-columns: 1fr;
   }

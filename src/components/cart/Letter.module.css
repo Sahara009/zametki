@@ -250,3 +250,20 @@
     transform: translateX(6px) rotate(-0.6deg);
   }
 }
+
+/* ключик из адвента */
+.promo {
+  font-family: "Courier New", monospace !important;
+  letter-spacing: 0.06em;
+  min-width: 12ch !important;
+}
+.promoOk {
+  color: #3f6b12;
+}
+.promoBad {
+  color: #b0122e;
+}
+.old {
+  opacity: 0.55;
+  text-decoration-thickness: 1.5px;
+}

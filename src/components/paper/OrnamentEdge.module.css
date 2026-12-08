@@ -1,0 +1,19 @@
+.edge {
+  --h: clamp(92px, 10vw, 150px);
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--h);
+  background: inherit;
+  pointer-events: none;
+  /* узор не растягивается: плитка 420×150 масштабируется только вместе с высотой */
+  -webkit-mask: url("/brand/ornament-edge.svg") 50% 100% / calc(var(--h) * 2.8) var(--h) repeat-x;
+  mask: url("/brand/ornament-edge.svg") 50% 100% / calc(var(--h) * 2.8) var(--h) repeat-x;
+}
+.edge[data-side="top"] {
+  bottom: calc(100% - 1px);
+}
+.edge[data-side="bottom"] {
+  top: calc(100% - 1px);
+  transform: scaleY(-1);
+}
