@@ -250,25 +250,54 @@
     gap: 26px;
     justify-items: center;
   }
+  /* на телефоне листики меньше, почти по центру, внахлёст лесенкой с небольшим сдвигом */
   .grid > .wrap,
   .grid > .wrap[data-pos] {
     position: relative;
     inset: auto;
-    width: min(270px, 78vw);
+    width: min(230px, 64vw);
+    justify-self: center;
   }
   .grid > .wrap[data-pos="a"] {
-    justify-self: start;
+    margin-left: -14%;
+    --rot: -4deg !important;
   }
   .grid > .wrap[data-pos="b"] {
-    justify-self: end;
+    margin-left: 18%;
+    margin-top: -58px;
+    --rot: 3deg !important;
   }
-  /* на телефоне тоже внахлёст: следующий листик заходит на предыдущий */
+  .grid > .wrap[data-pos="c"] {
+    margin-left: -6%;
+    margin-top: -58px;
+    --rot: -1.5deg !important;
+  }
   .grid {
     gap: 0;
   }
-  .grid > .wrap[data-pos="b"],
-  .grid > .wrap[data-pos="c"] {
-    margin-top: -64px;
+  .leaf {
+    padding: 26px 18px 18px;
+  }
+  .lined {
+    padding-left: 44px;
+  }
+  .art {
+    width: 58px;
+    height: 58px;
+    margin: 8px 0 10px;
+  }
+  .artWide {
+    width: 74px;
+  }
+  .date {
+    font-size: 50px;
+  }
+  .title {
+    font-size: 20px;
+  }
+  .note {
+    font-size: 17px;
+    margin: 8px 0 12px;
   }
   .leaf {
     min-height: 0;

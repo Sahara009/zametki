@@ -42,7 +42,7 @@ export default function PhotoCollage() {
         <p className={s.label}>(фотосет)</p>
         <div className={s.board} data-no-reveal>
           {/* лист бумаги */}
-          <img className={`${s.item} ${s.paper}`} style={pos({ x: 27, y: 3, w: 46, r: -2, mx: 3, my: 5, mw: 94, mr: -1.5, z: 0 })} src="/images/collage/paper.webp" alt="" aria-hidden />
+          <img className={`${s.item} ${s.paper}`} style={pos({ x: 27, y: 3, w: 46, r: -2, mx: 3, my: 3, mw: 94, mr: -1.5, z: 0 })} src="/images/collage/paper.webp" alt="" aria-hidden />
 
           {/* бирка на бечёвке с подписью */}
           <div className={`${s.item} ${s.tag}`} style={pos({ x: 31, y: 0, w: 27, r: -7, mx: 6, my: 0, mw: 58, mr: -6, z: 1 })} data-reveal>
@@ -55,7 +55,7 @@ export default function PhotoCollage() {
           </div>
 
           {/* лента из четырёх кадров */}
-          <figure className={`${s.item} ${s.frame} ${s.strip}`} style={pos({ x: 29, y: 15, w: 13.5, r: 6, mx: 7, my: 21, mw: 27, mr: 5, z: 3 })} data-reveal>
+          <figure className={`${s.item} ${s.frame} ${s.strip}`} style={pos({ x: 29, y: 15, w: 13.5, r: 6, mx: 6, my: 16, mw: 27, mr: 4, z: 3 })} data-reveal>
             {STRIP.map((p, i) => (
               <img
                 key={p.src}
@@ -70,26 +70,26 @@ export default function PhotoCollage() {
           </figure>
 
           {/* фигурная рамка */}
-          <figure className={`${s.item} ${s.frame}`} style={pos({ x: 45, y: 30, w: 21, r: -5, mx: 41, my: 29, mw: 52, mr: -4, z: 2 })} data-reveal>
+          <figure className={`${s.item} ${s.frame}`} style={pos({ x: 45, y: 30, w: 21, r: -5, mx: 38, my: 24, mw: 54, mr: -4, z: 2 })} data-reveal>
             <img className={s.photo} src="/images/about/burgundy.webp" alt="Бордовый блокнот с вышивкой и шармами" loading="lazy" style={{ left: "24.1%", top: "19.1%", width: "52.4%", height: "61.9%" }} />
             <img className={s.frameImg} src="/images/collage/frame-rect.webp" alt="" aria-hidden />
           </figure>
 
           {/* записка со скрепкой */}
-          <div className={`${s.item} ${s.note}`} style={pos({ x: 57, y: 9, w: 31, r: 4, mx: 26, my: 63, mw: 70, mr: 3, z: 4 })} data-reveal>
+          <div className={`${s.item} ${s.note}`} style={pos({ x: 57, y: 9, w: 31, r: 4, mx: 27, my: 57, mw: 70, mr: 3, z: 4 })} data-reveal>
             <img src="/images/collage/note.webp" alt="" aria-hidden />
             <span className={`hand ${s.noteText}`}>хорошо, что мы это записали ♡</span>
           </div>
 
           {/* звёздочки */}
-          <img className={`${s.item} ${s.star}`} style={pos({ x: 66, y: 36, w: 7, r: 0, mx: 74, my: 21, mw: 16, mr: 0, z: 5 })} src="/images/collage/star-big.webp" alt="" aria-hidden />
-          <img className={`${s.item} ${s.star}`} style={pos({ x: 63, y: 32, w: 2.6, r: 0, mx: 70, my: 18, mw: 6, mr: 0, z: 6 })} src="/images/collage/star-a.webp" alt="" aria-hidden />
-          <img className={`${s.item} ${s.star}`} style={pos({ x: 72, y: 47, w: 2.6, r: 0, mx: 88, my: 30, mw: 6, mr: 0, z: 6 })} src="/images/collage/star-b.webp" alt="" aria-hidden />
-          <img className={`${s.item} ${s.star}`} style={pos({ x: 25, y: 72, w: 3, r: -12, mx: 4, my: 59, mw: 7, mr: -12, z: 4 })} src="/images/collage/star-c.webp" alt="" aria-hidden />
-          <img className={`${s.item} ${s.star}`} style={pos({ x: 69, y: 84, w: 2.6, r: 14, mx: 86, my: 92, mw: 6, mr: 14, z: 4 })} src="/images/collage/star-d.webp" alt="" aria-hidden />
+          <img className={`${s.item} ${s.star}`} style={pos({ x: 66, y: 36, w: 7, r: 0, mx: 76, my: 17, mw: 15, mr: 0, z: 5 })} src="/images/collage/star-big.webp" alt="" aria-hidden />
+          <img className={`${s.item} ${s.star}`} style={pos({ x: 63, y: 32, w: 2.6, r: 0, mx: 70, my: 14, mw: 6, mr: 0, z: 6 })} src="/images/collage/star-a.webp" alt="" aria-hidden />
+          <img className={`${s.item} ${s.star}`} style={pos({ x: 72, y: 47, w: 2.6, r: 0, mx: 88, my: 23, mw: 6, mr: 0, z: 6 })} src="/images/collage/star-b.webp" alt="" aria-hidden />
+          <img className={`${s.item} ${s.star}`} style={pos({ x: 25, y: 72, w: 3, r: -12, mx: 3, my: 52, mw: 7, mr: -12, z: 4 })} src="/images/collage/star-c.webp" alt="" aria-hidden />
+          <img className={`${s.item} ${s.star}`} style={pos({ x: 69, y: 84, w: 2.6, r: 14, mx: 86, my: 79, mw: 6, mr: 14, z: 4 })} src="/images/collage/star-d.webp" alt="" aria-hidden />
 
           {/* машинописная подпись, как в референсе */}
-          <p className={`${s.item} ${s.typed}`} style={pos({ x: 50, y: 68, w: 20, r: 0, mx: 8, my: 84, mw: 84, mr: 0, z: 3 })} data-reveal>
+          <p className={`${s.item} ${s.typed}`} style={pos({ x: 50, y: 68, w: 20, r: 0, mx: 8, my: 81, mw: 84, mr: 0, z: 3 })} data-reveal>
             Спасибо всем, кто носит наши блокноты с собой и пишет в них свою историю.
             <br />
             <br />

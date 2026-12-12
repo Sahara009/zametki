@@ -38,9 +38,14 @@
   -webkit-user-select: none;
 }
 
-/* разворот */
+/* разворот.
+   width + align-self обязательны: в Safari (iPhone) элемент сетки с aspect-ratio и растяжением
+   по высоте схлопывался в нулевую ширину — наклейки получались размером 0 и «пропадали» */
 .spread {
   position: relative;
+  width: 100%;
+  min-width: 0;
+  align-self: start;
   aspect-ratio: 1.55;
   display: grid;
   grid-template-columns: 1fr 1fr;

@@ -134,7 +134,7 @@
 
 @media (max-width: 760px) {
   .board {
-    aspect-ratio: 390 / 820;
+    aspect-ratio: 390 / 720;
   }
   .item {
     left: var(--mx);
