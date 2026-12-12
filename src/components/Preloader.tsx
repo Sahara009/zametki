@@ -15,12 +15,22 @@ import s from "./Preloader.module.css";
  * C «Чаща»: полёт с волнами скорости, крен на поворотах, смаз и расфокус ближнего плана (forest.ts).
  * D «Поляна»: длинное торможение; последний кадр совпадает с hero.
  * Один раз за сессию; кнопка «пропустить».
+ *
+ * Плавность (особенно на телефонах):
+ *  - старт не сразу: первые ~0.3–0.9 с, пока страница под прелоадером оживает (гидрация, шрифты, картинки),
+ *    кадр стоит спокойно, и только потом коровка идёт — тяжёлая работа браузера не попадает в движение;
+ *  - «виртуальные часы»: время анимации идёт шагами не больше 34 мс, поэтому если браузер где-то
+ *    споткнулся, движение просто чуть замедлится, а не прыгнет рывком;
+ *  - лес (тяжёлая подготовка атласа) собирается до старта, если картинки успели загрузиться,
+ *    иначе — в паузе, когда коровка дошла и оглядывается, а не посреди ходьбы.
  */
 
 const WALK_MS = 2100;
 const DIVE_MS = 1000;
 const FLY_MS = 3000;
 const MAX_WAIT_MS = 4200;
+const WARMUP_MAX_MS = 900; // дольше стоп-кадр не держим
+const MAX_STEP_MS = 34; // шаг «виртуальных часов»
 
 const ease = {
   inOut: (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
@@ -91,22 +101,38 @@ export default function Preloader() {
     const endX = () => TEXT_X + textW + 50; // точка после фразы — здесь коровка останавливается
 
     let ready = false;
+    let started = false;
     let forest: Forest | null = null;
-    // лес собираем заранее, пока коровка пишет (в простое браузера), а не в момент нырка
+    let assets: [HTMLImageElement | null, HTMLImageElement | null, HTMLImageElement | null] | null = null;
+    const build = () => {
+      if (forest || !assets || !cv.current) return;
+      forest = createForest(cv.current, assets[0], assets[1], assets[2]);
+      ready = true;
+    };
+    // картинки грузятся сразу; лес собираем до старта (если успели) или в паузе после ходьбы
     Promise.all([glade, gladeFg, atlas, document.fonts?.ready ?? Promise.resolve()]).then(([g, gf, at]) => {
       measure();
-      const build = () => {
-        if (!forest && cv.current) forest = createForest(cv.current, g, gf, at);
-        ready = true;
-      };
-      const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
-      if (ric) ric(build, { timeout: 600 });
-      else setTimeout(build, 30);
+      assets = [g, gf, at];
+      if (!started) build();
+    });
+
+    // разогрев: ждём, пока страница под прелоадером успокоится, но не дольше WARMUP_MAX_MS
+    const idle = () =>
+      new Promise<void>((res) => {
+        const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+        if (ric) ric(() => res(), { timeout: 500 });
+        else setTimeout(res, 250);
+      });
+    const warm = Promise.all([document.fonts?.ready ?? Promise.resolve(), idle()]).then(() => new Promise((r) => setTimeout(r, 120)));
+    Promise.race([warm, new Promise((r) => setTimeout(r, WARMUP_MAX_MS))]).then(() => {
+      measure();
+      started = true;
     });
 
     let raf = 0;
     let finished = false;
-    const t0 = performance.now();
+    let vt = 0; // виртуальное время анимации
+    let lastNow = 0;
     let tArrive = 0;
     let tDive = 0;
     let lookRot = 0;
@@ -141,8 +167,12 @@ export default function Preloader() {
     };
 
     const frame = async (now: number) => {
-      const t = now - t0;
-      const dt = Math.min(50, t - lastT || 16);
+      // виртуальные часы: стоят, пока идёт разогрев, и не прыгают дальше MAX_STEP_MS за кадр
+      const real = lastNow ? now - lastNow : 16;
+      lastNow = now;
+      if (started) vt += Math.min(MAX_STEP_MS, real);
+      const t = vt;
+      const dt = started ? Math.max(1, Math.min(50, t - lastT || 16)) : 0;
       lastT = t;
       const w = W();
       const h = H();
@@ -193,6 +223,9 @@ export default function Preloader() {
       }
 
       // ждём загрузку, но не дольше MAX_WAIT_MS
+      // коровка дошла и оглядывается — подходящая пауза, чтобы собрать лес, если ещё не собран
+      if (tArrive && !forest && assets && t - tArrive > 60) build();
+
       if (tArrive && !tDive && (ready || t > MAX_WAIT_MS) && t - tArrive > 380) {
         tDive = t;
         if (!forest) {

@@ -72,3 +72,10 @@
   background: var(--burgundy);
   color: var(--cream);
 }
+
+/* на телефонах курсора нет — и выбирать нечего */
+@media (hover: none), (max-width: 760px) {
+  .picker {
+    display: none;
+  }
+}

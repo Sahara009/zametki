@@ -167,3 +167,15 @@
 .root[data-phase="dive"] .skip {
   opacity: 0.35;
 }
+
+/* телефоны: размытие «сквозь» и сильный blur шнурка — самое дорогое в кадре; заменяем мягкой тенью */
+@media (max-width: 760px), (hover: none) {
+  .dof {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: linear-gradient(to bottom, rgba(14, 8, 8, 0.85), rgba(14, 8, 8, 0.25) 30%, transparent 40%);
+  }
+  .cord {
+    filter: blur(5px);
+  }
+}
