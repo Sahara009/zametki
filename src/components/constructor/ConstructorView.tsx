@@ -25,6 +25,7 @@ import { damp, onFrame, prefersReducedMotion } from "@/lib/motion";
 import { bodyAngle, DEFAULT_SIM, makeChain, stepChain, type Chain } from "@/lib/physics";
 import Notebook from "../notebook/Notebook";
 import { CharmArt, CharmIcon, CHARM_MASS_OFFSET } from "../charms/CharmArt";
+import MoreCharms from "./MoreCharms";
 import s from "./Constructor.module.css";
 
 /**
@@ -445,6 +446,8 @@ export default function ConstructorView() {
                 );
               })}
             </div>
+            {/* остальные шармы — одной общей фотографией, выбор словами в заказ */}
+            <MoreCharms note={cfg.charmNote ?? ""} onChange={(v) => set("charmNote", v)} />
             </div>
           ) : (
             <div key={step} className={`${s.sheet} ${s.stepBody}`}>
@@ -677,6 +680,14 @@ export default function ConstructorView() {
                       ТИСНЕНИЕ «{cfg.initials}»<small>1 × {rub(EMBOSS_PRICE)}</small>
                     </span>
                     <b>{rub(EMBOSS_PRICE)}</b>
+                  </li>
+                )}
+                {cfg.charmNote && (
+                  <li className={s.printed}>
+                    <span>
+                      ШАРМЫ С ФОТО<small>«{cfg.charmNote}»</small>
+                    </span>
+                    <b>по согл.</b>
                   </li>
                 )}
                 {cfg.charms.map((id) => {

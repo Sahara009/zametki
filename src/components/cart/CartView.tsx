@@ -86,6 +86,7 @@ export default function CartView() {
                   {i.config.initials ? ` · «${i.config.initials}»` : ""}
                   {i.config.charms.length ? ` · шармов: ${i.config.charms.length}` : ""}
                   {i.config.pockets?.length ? ` · кармашков: ${i.config.pockets.length}` : ""}
+                  {i.config.charmNote ? ` · ещё шармы: «${i.config.charmNote}»` : ""}
                 </small>
                 <div className={s.qty}>
                   <button onClick={() => cart.setQty(i.key, i.qty - 1)} aria-label="Меньше">

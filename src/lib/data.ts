@@ -109,6 +109,31 @@ export const CHARMS: Charm[] = [
 export const MAX_CHARMS = 5;
 
 /**
+ * Остальные шармы — не по отдельности, а одной общей фотографией (как в сторис),
+ * чтобы было видно, какого они размера относительно друг друга.
+ * Положите фото в public/images/charms-all.jpg (можно несколько — добавьте в массив).
+ * Покупатель пишет словами, какие хочет; Настя уточняет и согласует при подтверждении заказа.
+ */
+/** Фото всех шармов (из актуальных «шармы» в инсте). Номер фото покупатель пишет в комментарии. */
+export type CharmPhoto = { src: string; title: string; note?: string; group: "metal" | "stone" };
+export const CHARMS_PHOTOS: CharmPhoto[] = [
+  { src: "/images/charms/01-gold.webp", title: "Золото", group: "metal" },
+  { src: "/images/charms/02-silver.webp", title: "Серебро", group: "metal" },
+  { src: "/images/charms/03-antique.webp", title: "Антик", group: "metal" },
+  { src: "/images/charms/04-lockets.webp", title: "Медальоны", note: "золото · 200 ₽ штука", group: "metal" },
+  { src: "/images/charms/05-extra.webp", title: "Дополнительные", note: "маленькие, золото и серебро", group: "metal" },
+  { src: "/images/charms/06-double.webp", title: "Камни с двойным ушком", note: "золото", group: "stone" },
+  { src: "/images/charms/07-beige-orange.webp", title: "Бежево-оранжевые сердца", note: "выбирается случайный", group: "stone" },
+  { src: "/images/charms/08-grey-burgundy.webp", title: "Серо-бордовые сердца", note: "выбирается случайный", group: "stone" },
+  { src: "/images/charms/09-burgundy-beige.webp", title: "Бордово-бежево-чёрные", note: "можно выбрать точный", group: "stone" },
+  { src: "/images/charms/10-pink-white.webp", title: "Розовые / белые", note: "можно выбрать точный", group: "stone" },
+  { src: "/images/charms/11-black-burgundy.webp", title: "Чёрные / бургунди", note: "можно выбрать точный", group: "stone" },
+  { src: "/images/charms/12-blue-pink.webp", title: "Синие / розовые", group: "stone" },
+  { src: "/images/charms/13-green.webp", title: "Зелёные с вкраплениями", note: "можно выбрать точный", group: "stone" },
+  { src: "/images/charms/14-spotted.webp", title: "Пятнистые и полосатые", group: "stone" },
+];
+
+/**
  * Вся коллекция шармов для карусели на главной.
  * ЗАГЛУШКА: пока это наши 8 рисунков, повторённые 3 раза, — заказчица заменит своими
  * (добавьте новые id в CharmId и рисунок в components/charms/CharmArt.tsx).
@@ -127,6 +152,8 @@ export interface NotebookConfig {
   charms: CharmId[];
   /** кармашки-вкладыши внутри (id из POCKETS); можно несколько */
   pockets?: string[];
+  /** «другие шармы» с общего фото — словами; цену Настя согласует при подтверждении заказа */
+  charmNote?: string;
 }
 
 /**

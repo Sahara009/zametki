@@ -41,6 +41,7 @@ export function sanitizeConfig(raw: unknown): NotebookConfig | null {
     charms: Array.isArray(r.charms)
       ? (r.charms.filter((x) => CHARMS.some((c) => c.id === x)).slice(0, MAX_CHARMS) as NotebookConfig["charms"])
       : [],
+    charmNote: str(r.charmNote).replace(/\s+/g, " ").trim().slice(0, 300),
     pockets: Array.isArray(r.pockets)
       ? [...new Set(r.pockets.filter((x): x is string => typeof x === "string" && POCKETS.some((p) => p.id === x)))].slice(0, MAX_POCKETS)
       : [],

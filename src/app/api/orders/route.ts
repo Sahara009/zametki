@@ -69,7 +69,7 @@ export async function POST(req: Request) {
       `Доставка: ${customer.delivery} ${customer.address}`,
       ...items.map(
         (i) =>
-          `• ${i.title} ×${i.qty} — ${rub(i.price * i.qty)} [${i.config.format}/${i.config.leather}/${i.config.color}/${i.config.paper}/шнур ${i.config.cord}${i.config.pockets?.length ? `, кармашки: ${i.config.pockets.join("/")}` : ""}${i.config.initials ? "/" + i.config.initials : ""}${i.config.charms.length ? "/шармы: " + i.config.charms.join(",") : ""}]`,
+          `• ${i.title} ×${i.qty} — ${rub(i.price * i.qty)} [${i.config.format}/${i.config.leather}/${i.config.color}/${i.config.paper}/шнур ${i.config.cord}${i.config.pockets?.length ? `, кармашки: ${i.config.pockets.join("/")}` : ""}${i.config.initials ? "/" + i.config.initials : ""}${i.config.charms.length ? "/шармы: " + i.config.charms.join(",") : ""}]${i.config.charmNote ? `\n   ✨ другие шармы (с фото): ${i.config.charmNote}` : ""}`,
       ),
       promo ? `🗝 Адвент: ${promo.code} — ${promo.title}${promo.discount ? ` (−${rub(promo.discount)})` : " — положить в коробку"}` : "",
       customer.comment ? `Комментарий: ${customer.comment}` : "",
